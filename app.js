@@ -2036,7 +2036,7 @@ refreshFollowerCount();
   const exportButton = document.getElementById("exportDreamFive");
   const budget = 100;
   const basePrice = 5;
-  const pricePerWin = 3;
+  const pricePerWin = 2;
   let drivers = [];
   let squad = [];
 
@@ -2222,10 +2222,10 @@ refreshFollowerCount();
       ctx.fillStyle = "#a9cfff";
       ctx.fillRect(64, 64, 8, 42);
       ctx.font = "800 22px Arial, sans-serif";
-      ctx.fillText("DANNYMACF1  /  DREAM TEAM BUILDER", 90, 92);
+      ctx.fillText("TTDM  /  FANTASY", 90, 92);
       ctx.fillStyle = "#ffffff";
       ctx.font = "900 58px Arial, sans-serif";
-      ctx.fillText("DREAM 5-A-SIDE", 64, 178);
+      ctx.fillText("TTDM FANTASY", 64, 178);
       ctx.fillStyle = "#a9cfff";
       ctx.font = "700 24px Arial, sans-serif";
       ctx.fillText("YOUR DREAM SQUAD", 64, 232);
@@ -2270,7 +2270,7 @@ refreshFollowerCount();
       }
       ctx.fillStyle = "#8da5c5";
       ctx.font = "600 17px Arial, sans-serif";
-      ctx.fillText("£100m budget  ·  £5m base + £3m per championship win", 64, 846);
+      ctx.fillText("£100m budget  ·  £5m base + £2m per championship win", 64, 846);
       ctx.fillText("Made with DannyMacF1", 64, 872);
 
       const dataUrl = canvas.toDataURL("image/png");
@@ -2279,7 +2279,7 @@ refreshFollowerCount();
         ? squad.map(driver => driver.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")).join("-").slice(0, 70)
         : "empty-squad";
       link.href = dataUrl;
-      link.download = "dannymacf1-dream-5-a-side-" + slug + ".png";
+      link.download = "ttdm-fantasy-" + slug + ".png";
       link.style.display = "none";
       document.body.appendChild(link);
       link.click();
