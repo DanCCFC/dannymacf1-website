@@ -7943,3 +7943,18 @@ a.penrose-group-team-name:focus-visible {
     justify-content: center;
   }
 }
+
+
+/* Dedicated Penrose Cup results page */
+.penrose-archive-page main > *:not(#penrose-cup) { display: none !important; }
+.penrose-archive-page #penrose-cup { display: block !important; padding-top: 54px; }
+.penrose-archive-page .site-header { margin-bottom: 0; }
+.penrose-archive-page .penrose-archive-back {
+  display: inline-flex;
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+.penrose-archive-page .penrose-archive-back:hover { color: var(--lime); }
