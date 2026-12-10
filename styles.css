@@ -7947,7 +7947,7 @@ a.penrose-group-team-name:focus-visible {
 
 /* Dedicated Penrose Cup results page */
 .penrose-archive-page main > *:not(#penrose-cup) { display: none !important; }
-.penrose-archive-page #penrose-cup { display: block !important; padding-top: 54px; }
+.penrose-archive-page #penrose-cup { display: block !important; padding-top: 68px; }
 .penrose-archive-page .site-header { margin-bottom: 0; }
 .penrose-archive-page .penrose-archive-back {
   display: inline-flex;
