@@ -24,7 +24,8 @@ const DEFAULT_DRIVERS = [
   {name:"wdonn",wins:0,country:"",platform:"",favouriteF1Team:"",favouriteF1Driver:"",favouriteFootballTeam:"",driverNumber:""},
   {name:"bramble618LN4",wins:3,country:"britain",platform:"PlayStation",favouriteF1Team:"McLaren",favouriteF1Driver:"Lando Norris",favouriteFootballTeam:"",driverNumber:"67"},
   {name:"AMS_Erik",wins:1,country:"netherlands",platform:"PlayStation",favouriteF1Team:"Red Bull",favouriteF1Driver:"Max Verstappen",favouriteFootballTeam:"",driverNumber:"13"},
-  {name:"P_dawsonlover",wins:1,country:"britain",platform:"PlayStation",favouriteF1Team:"Haas",favouriteF1Driver:"Oliver Bearman",favouriteFootballTeam:"Southampton 👀🌳",driverNumber:"78"}
+  {name:"P_dawsonlover",wins:1,country:"britain",platform:"PlayStation",favouriteF1Team:"Haas",favouriteF1Driver:"Oliver Bearman",favouriteFootballTeam:"Spyhampton 👀🌳",driverNumber:"78"},
+  {name:"bardelino",wins:1,country:"britain",platform:"PlayStation",favouriteF1Team:"Ferrari",favouriteF1Driver:"Lewis Hamilton",favouriteFootballTeam:"Tottenham Hotspur",driverNumber:"99"}
 ];
 
 const STORAGE_KEY = "dannymacf1-championship-v1";
