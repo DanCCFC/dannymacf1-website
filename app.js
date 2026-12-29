@@ -1,7 +1,7 @@
 const DEFAULT_DRIVERS = [
   {name:"otke44",wins:3,country:"barbados",platform:"",favouriteF1Team:"",favouriteF1Driver:"",favouriteFootballTeam:"",driverNumber:""},
   {name:"DannyMacF1",wins:18,country:"wales",platform:"PC",favouriteF1Team:"Red Bull",favouriteF1Driver:"Max Verstappen",favouriteFootballTeam:"Cardiff City",driverNumber:"92"},
-  {name:"evthelegend46",wins:7,country:"ireland",platform:"XBOX",favouriteF1Team:"Ferrari",favouriteF1Driver:"Charles Leclerc",favouriteFootballTeam:"Manchester City",driverNumber:"19"},
+  {name:"evthelegend46",wins:8,country:"ireland",platform:"XBOX",favouriteF1Team:"Ferrari",favouriteF1Driver:"Charles Leclerc",favouriteFootballTeam:"Manchester City",driverNumber:"19"},
   {name:"Rhysvoaden1",wins:10,country:"britain",platform:"XBOX",favouriteF1Team:"",favouriteF1Driver:"",favouriteFootballTeam:"Manchester United",driverNumber:"67"},
   {name:"FraserG",wins:1,country:"britain",platform:"",favouriteF1Team:"",favouriteF1Driver:"",favouriteFootballTeam:"",driverNumber:""},
   {name:"Parv09",wins:2,country:"britain",platform:"PlayStation",favouriteF1Team:"Ferrari",favouriteF1Driver:"Charles Leclerc",favouriteFootballTeam:"Manchester United",driverNumber:"7"},
@@ -23,9 +23,11 @@ const DEFAULT_DRIVERS = [
   {name:"Hazzk81",wins:0,country:"britain",platform:"PlayStation",favouriteF1Team:"Audi",favouriteF1Driver:"Oscar Piastri",favouriteFootballTeam:"Horsham FC",driverNumber:"71"},
   {name:"wdonn",wins:0,country:"",platform:"",favouriteF1Team:"",favouriteF1Driver:"",favouriteFootballTeam:"",driverNumber:""},
   {name:"bramble618LN4",wins:3,country:"britain",platform:"PlayStation",favouriteF1Team:"McLaren",favouriteF1Driver:"Lando Norris",favouriteFootballTeam:"",driverNumber:"67"},
-  {name:"AMS_Erik",wins:1,country:"netherlands",platform:"PlayStation",favouriteF1Team:"Red Bull",favouriteF1Driver:"Max Verstappen",favouriteFootballTeam:"",driverNumber:"13"},
+  {name:"AMS_Erik",wins:2,country:"netherlands",platform:"PlayStation",favouriteF1Team:"Red Bull",favouriteF1Driver:"Max Verstappen",favouriteFootballTeam:"",driverNumber:"13"},
   {name:"P_dawsonlover",wins:1,country:"britain",platform:"PlayStation",favouriteF1Team:"Haas",favouriteF1Driver:"Oliver Bearman",favouriteFootballTeam:"Spyhampton 👀🌳",driverNumber:"78"},
-  {name:"bardelino",wins:1,country:"britain",platform:"PlayStation",favouriteF1Team:"Ferrari",favouriteF1Driver:"Lewis Hamilton",favouriteFootballTeam:"Tottenham Hotspur",driverNumber:"99"}
+  {name:"bardelino",wins:1,country:"britain",platform:"PlayStation",favouriteF1Team:"Ferrari",favouriteF1Driver:"Lewis Hamilton",favouriteFootballTeam:"Tottenham Hotspur",driverNumber:"99"},
+  {name:"[PMR] trapz",wins:1,country:"",platform:"PC",favouriteF1Team:"",favouriteF1Driver:"",favouriteFootballTeam:"",driverNumber:""},
+  {name:"Olimos_",wins:1,country:"britain",platform:"PlayStation",favouriteF1Team:"",favouriteF1Driver:"",favouriteFootballTeam:"",driverNumber:""}
 ];
 
 const STORAGE_KEY = "dannymacf1-championship-v1";
