@@ -31,7 +31,36 @@ const DEFAULT_DRIVERS = [
 ];
 
 const STORAGE_KEY = "dannymacf1-championship-v1";
+const SUPABASE_URL = "https://gquowlvnftulcxivvjsq.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_ZteeekopkfAljS0wMqLFbQ_VOBwjf-p";
+let sharedChampionshipDrivers = null;
+
+async function loadSharedChampionshipDrivers(){
+  try {
+    const response = await fetch(
+      SUPABASE_URL + "/rest/v1/championship_drivers?select=name,wins,country,driver_number&order=name.asc",
+      {headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:"Bearer "+SUPABASE_PUBLISHABLE_KEY}}
+    );
+    if (!response.ok) throw new Error("Supabase request failed: "+response.status);
+    const records = await response.json();
+    if (!Array.isArray(records) || !records.length) throw new Error("No shared championship records returned");
+    const defaults = new Map(DEFAULT_DRIVERS.map(driver => [driver.name.trim().toLowerCase(),driver]));
+    sharedChampionshipDrivers = records.map(record => ({
+      ...(defaults.get(String(record.name||"").trim().toLowerCase()) || {}),
+      name:String(record.name||"").trim(),
+      wins:Math.max(0,Number(record.wins)||0),
+      country:String(record.country||""),
+      driverNumber:String(record.driver_number||"")
+    }));
+    return true;
+  } catch(error) {
+    console.error("Could not load shared championship data; using local fallback.",error);
+    return false;
+  }
+}
+
 function getDrivers(){
+  if (sharedChampionshipDrivers) return sharedChampionshipDrivers.map(driver => ({...driver}));
   const byName = new Map(DEFAULT_DRIVERS.map(driver => [driver.name.trim().toLowerCase(), driver]));
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
@@ -888,7 +917,7 @@ document.addEventListener("keydown", event => {
   if (event.key === "Escape") closeF126Dropdown();
 });
 
-renderLeaderboard();
+loadSharedChampionshipDrivers().then(() => renderLeaderboard());
 
 // Penrose Cup: six weekly event nights, starting 1 November 2026 at 20:00 UK time.
 // Open the shared driver profile from any Penrose Cup roster button.
