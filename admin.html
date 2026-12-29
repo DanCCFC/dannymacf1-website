@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Leaderboard Admin — DannyMacF1</title>
 <link href="styles.css" rel="stylesheet">
 <style>
-.admin-wrap{max-width:760px;padding-top:55px;padding-bottom:80px}.admin-wrap h1{font:900 52px/.95 var(--display)}.admin-note{padding:16px;border:1px solid #806b28;background:#211f16;color:#e7d7a0;font-size:12px;margin:22px 0}.admin-controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.admin-controls button{background:var(--lime);border:0;padding:12px 16px;font-weight:800;cursor:pointer}.admin-controls .secondary{background:transparent;color:white;border:1px solid #444}.admin-panel{margin-top:26px;padding:22px;border:1px solid #39404b;background:#11141a}.admin-panel p{line-height:1.6}.admin-code{display:block;overflow-wrap:anywhere;padding:12px;background:#080a0e;border:1px solid #39404b;color:var(--lime);font-family:monospace;margin:10px 0}.fine-print{overflow-wrap:anywhere}
+.admin-wrap{max-width:900px;padding-top:55px;padding-bottom:80px}.admin-wrap h1{font:900 52px/.95 var(--display)}.admin-note{padding:16px;border:1px solid #806b28;background:#211f16;color:#e7d7a0;font-size:12px;margin:22px 0}.admin-controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.admin-controls button{background:var(--lime);border:0;padding:12px 16px;font-weight:800;cursor:pointer}.admin-controls .secondary{background:transparent;color:white;border:1px solid #444}.admin-panel{margin-top:26px;padding:22px;border:1px solid #39404b;background:#11141a}.admin-panel p{line-height:1.6}.admin-code{display:block;overflow-wrap:anywhere;padding:12px;background:#080a0e;border:1px solid #39404b;color:var(--lime);font-family:monospace;margin:10px 0}.fine-print{overflow-wrap:anywhere}.driver-row{display:grid;grid-template-columns:minmax(150px,1.5fr) 90px minmax(110px,1fr) 100px 42px;gap:9px;margin:10px 0;align-items:center}.driver-row input{box-sizing:border-box;width:100%;min-width:0;background:#080a0e;border:1px solid #39404b;color:white;padding:11px;font:inherit}.driver-row button{height:40px;background:transparent;border:1px solid #8b4545;color:#ff9b9b;font-size:22px;cursor:pointer}.driver-head{color:#aeb6c3;font-size:10px;font-weight:800;letter-spacing:1px}.admin-editor{margin-top:28px}.admin-editor h2{margin-bottom:8px}.admin-editor[hidden],#identity[hidden]{display:none}@media(max-width:650px){.driver-row{grid-template-columns:1fr 75px 1fr 42px}.driver-row input:nth-child(4){grid-column:1/4}.driver-head{display:none}.driver-row button{grid-column:4;grid-row:1}.admin-panel{padding:15px}}
 </style>
 </head>
 <body>
@@ -15,23 +14,20 @@
 <a class="back-link" href="index.html">← BACK TO WEBSITE</a>
 <div class="eyebrow"><span class="eyebrow-line"></span> COMMUNITY CONTROL</div>
 <h1>LEADERBOARD<br><span class="accent">ADMIN.</span></h1>
-<p class="section-intro">Sign in with Discord to manage the DannyMacF1 championship leaderboard.</p>
-<div class="admin-note"><strong>Secure access:</strong> Signing in identifies your Discord account. Editing permissions are separately checked by Supabase, so signing in alone does not grant admin access.</div>
+<p class="section-intro">Manage the shared championship standings. Changes are published to the website and Discord card data.</p>
+<div class="admin-note"><strong>Restricted access:</strong> Discord sign-in is required. Supabase independently checks administrator permissions before allowing changes.</div>
 <section class="admin-panel" aria-live="polite">
-<h2 id="statusTitle">DISCORD LOGIN</h2>
-<p id="statusText">Sign in with the Discord account that should own DannyMacF1 admin access.</p>
-<div class="admin-controls">
-<button id="login" type="button">LOGIN WITH DISCORD</button>
-<button id="logout" class="secondary" type="button" hidden>LOG OUT</button>
-</div>
-<div id="identity" hidden>
-<p><strong>Supabase user ID</strong></p>
-<code class="admin-code" id="userId"></code>
-<p><strong>Discord user ID</strong></p>
-<code class="admin-code" id="discordId"></code>
-<p class="fine-print">The Supabase user ID is used to grant database permissions. It is safe to share this ID; never share your Discord OAuth client secret, database password or Supabase secret key.</p>
-</div>
+<h2 id="statusTitle">DISCORD LOGIN</h2><p id="statusText">Sign in with your authorised Discord account to manage championship records.</p>
+<div class="admin-controls"><button id="login" type="button">LOGIN WITH DISCORD</button><button id="logout" class="secondary" type="button" hidden>LOG OUT</button></div>
+<div id="identity" hidden><p><strong>Signed-in Supabase user</strong></p><code class="admin-code" id="userId"></code></div>
 <p class="fine-print" id="message" role="status"></p>
+<div class="admin-editor" id="editor" hidden>
+<h2>CHAMPIONSHIP DRIVERS</h2>
+<p class="fine-print">Edit username, championship wins, nationality and driver number. Leave optional fields blank if they are unknown.</p>
+<div class="driver-row driver-head"><span>USERNAME</span><span>WINS</span><span>NATIONALITY</span><span>DRIVER NUMBER</span><span></span></div>
+<div id="driverRows"></div>
+<div class="admin-controls"><button id="addDriver" type="button">+ ADD DRIVER</button><button id="saveDrivers" type="button">SAVE STANDINGS</button><button id="reloadDrivers" class="secondary" type="button">RELOAD</button></div>
+</div>
 </section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -39,40 +35,72 @@
 const SUPABASE_URL="https://gquowlvnftulcxivvjsq.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_ZteeekopkfAljS0wMqLFbQ_VOBwjf-p";
 const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-const loginButton=document.getElementById("login");
-const logoutButton=document.getElementById("logout");
-const identity=document.getElementById("identity");
-const statusTitle=document.getElementById("statusTitle");
-const statusText=document.getElementById("statusText");
-const message=document.getElementById("message");
-function showSignedOut(){
- loginButton.hidden=false;logoutButton.hidden=true;identity.hidden=true;
- statusTitle.textContent="DISCORD LOGIN";
- statusText.textContent="Sign in with the Discord account that should own DannyMacF1 admin access.";
+const el=id=>document.getElementById(id);
+let rows=[],originalNames=[];
+function setMessage(value){el("message").textContent=value||"";}
+function makeInput(value,placeholder,type="text"){
+ const input=document.createElement("input");input.value=value??"";input.placeholder=placeholder;input.type=type;
+ if(type==="number"){input.min="0";input.step="1";input.inputMode="numeric";}
+ return input;
+}
+function drawRows(){
+ const host=el("driverRows");host.replaceChildren();
+ rows.forEach((driver,index)=>{
+  const row=document.createElement("div");row.className="driver-row";
+  const name=makeInput(driver.name,"Driver username");
+  const wins=makeInput(driver.wins,"0","number");
+  const country=makeInput(driver.country,"e.g. wales");
+  const number=makeInput(driver.driver_number,"Optional");
+  const remove=document.createElement("button");remove.type="button";remove.textContent="×";remove.setAttribute("aria-label","Remove "+driver.name);
+  name.addEventListener("input",()=>driver.name=name.value);
+  wins.addEventListener("input",()=>driver.wins=wins.value);
+  country.addEventListener("input",()=>driver.country=country.value);
+  number.addEventListener("input",()=>driver.driver_number=number.value);
+  remove.addEventListener("click",()=>{rows.splice(index,1);drawRows();});
+  row.append(name,wins,country,number,remove);host.appendChild(row);
+ });
+}
+async function loadDrivers(){
+ setMessage("Loading shared championship records…");
+ const {data,error}=await client.from("championship_drivers").select("name,wins,country,driver_number").order("wins",{ascending:false}).order("name");
+ if(error){setMessage("Could not load records: "+error.message);return;}
+ rows=(data||[]).map(d=>({name:d.name,wins:String(d.wins??0),country:d.country||"",driver_number:d.driver_number||""}));
+ originalNames=(data||[]).map(d=>d.name);
+ drawRows();el("editor").hidden=false;setMessage("Loaded "+rows.length+" drivers from Supabase.");
 }
 async function showSession(){
  const {data:{session},error}=await client.auth.getSession();
- if(error){message.textContent="Could not check your login: "+error.message;return;}
- if(!session){showSignedOut();return;}
- const user=session.user;
- const identityData=(user.identities||[]).find(item=>item.provider==="discord")?.identity_data||{};
- const discordId=identityData.provider_id||identityData.sub||user.user_metadata?.provider_id||"Not provided by Discord";
- loginButton.hidden=true;logoutButton.hidden=false;identity.hidden=false;
- statusTitle.textContent="DISCORD ACCOUNT VERIFIED";
- statusText.textContent="You are signed in. This account still needs to be added to the authorised admin list before it can edit championship records.";
- document.getElementById("userId").textContent=user.id;
- document.getElementById("discordId").textContent=discordId;
+ if(error){setMessage("Could not check login: "+error.message);return;}
+ if(!session){el("login").hidden=false;el("logout").hidden=true;el("identity").hidden=true;el("editor").hidden=true;el("statusTitle").textContent="DISCORD LOGIN";el("statusText").textContent="Sign in with your authorised Discord account to manage championship records.";return;}
+ el("login").hidden=true;el("logout").hidden=false;el("identity").hidden=false;el("userId").textContent=session.user.id;
+ el("statusTitle").textContent="CHECKING ADMIN ACCESS";el("statusText").textContent="Verifying your permissions with Supabase…";
+ const {data,isError,error:permissionError}=await client.rpc("is_championship_admin");
+ if(permissionError){el("statusTitle").textContent="PERMISSION CHECK FAILED";el("statusText").textContent="Supabase could not verify administrator access.";setMessage(permissionError.message);return;}
+ if(data!==true){el("statusTitle").textContent="ACCESS NOT AUTHORISED";el("statusText").textContent="This Discord account is signed in but is not authorised to edit championship records.";el("editor").hidden=true;return;}
+ el("statusTitle").textContent="ADMIN ACCESS GRANTED";el("statusText").textContent="Your Discord account is authorised to manage the shared leaderboard.";
+ await loadDrivers();
 }
-loginButton.addEventListener("click",async()=>{
- message.textContent="Opening Discord…";
- const {error}=await client.auth.signInWithOAuth({provider:"discord",options:{redirectTo:window.location.origin+window.location.pathname}});
- if(error)message.textContent="Discord login failed: "+error.message;
+el("login").addEventListener("click",async()=>{setMessage("Opening Discord…");const {error}=await client.auth.signInWithOAuth({provider:"discord",options:{redirectTo:window.location.origin+window.location.pathname}});if(error)setMessage("Discord login failed: "+error.message);});
+el("logout").addEventListener("click",async()=>{const {error}=await client.auth.signOut();if(error)setMessage("Could not log out: "+error.message);else{el("editor").hidden=true;setMessage("You have logged out.");await showSession();}});
+el("addDriver").addEventListener("click",()=>{rows.push({name:"",wins:"0",country:"",driver_number:""});drawRows();});
+el("reloadDrivers").addEventListener("click",loadDrivers);
+el("saveDrivers").addEventListener("click",async()=>{
+ const cleaned=rows.map(d=>({name:String(d.name||"").trim(),wins:Math.max(0,parseInt(d.wins,10)||0),country:String(d.country||"").trim().toLowerCase()||null,driver_number:String(d.driver_number||"").trim()||null}));
+ if(cleaned.some(d=>!d.name)){setMessage("Every driver needs a username.");return;}
+ if(new Set(cleaned.map(d=>d.name.toLowerCase())).size!==cleaned.length){setMessage("Driver usernames must be unique.");return;}
+ el("saveDrivers").disabled=true;setMessage("Saving championship records…");
+ const {error:upsertError}=await client.from("championship_drivers").upsert(cleaned,{onConflict:"name"});
+ if(upsertError){setMessage("Save failed: "+upsertError.message);el("saveDrivers").disabled=false;return;}
+ const retained=new Set(cleaned.map(d=>d.name));
+ const removed=originalNames.filter(name=>!retained.has(name));
+ if(removed.length){
+  const {error:deleteError}=await client.from("championship_drivers").delete().in("name",removed);
+  if(deleteError){setMessage("Updates saved, but some removals failed: "+deleteError.message);el("saveDrivers").disabled=false;await loadDrivers();return;}
+ }
+ originalNames=cleaned.map(d=>d.name);rows=cleaned.map(d=>({...d,wins:String(d.wins),country:d.country||"",driver_number:d.driver_number||""}));drawRows();
+ setMessage("Successfully saved "+rows.length+" drivers to the shared championship database.");el("saveDrivers").disabled=false;
 });
-logoutButton.addEventListener("click",async()=>{
- const {error}=await client.auth.signOut();
- if(error)message.textContent="Could not log out: "+error.message;else{message.textContent="You have logged out.";showSignedOut();}
-});
-client.auth.onAuthStateChange(()=>{showSession();});
+client.auth.onAuthStateChange(()=>{setTimeout(showSession,0);});
 showSession();
 </script>
 </body>
