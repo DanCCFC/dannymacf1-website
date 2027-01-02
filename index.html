@@ -504,6 +504,71 @@ footer{padding:28px 0;color:#8ea7c8;font-size:10px;display:flex;justify-content:
 }
 
 
+
+/* TTDM United — content-led club dashboard */
+#proclubs {padding-top:64px;padding-bottom:72px;scroll-margin-top:24px}
+.clubhouse-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:26px}
+.clubhouse-kicker,.clubhouse-label{display:block;color:#8dbdf1;font-size:9px;font-weight:800;letter-spacing:1.45px;line-height:1.4}
+.clubhouse-heading h2{margin:7px 0 5px;font:900 clamp(42px,6vw,66px)/.88 var(--display);letter-spacing:.2px}
+.clubhouse-intro{margin:10px 0 0;color:#b5c5db;font-size:14px}
+.clubhouse-ea-link{flex:0 0 auto;padding:11px 0;border-bottom:1px solid #52749e;color:#dceaff;font-size:9px;font-weight:900;letter-spacing:1px}
+.clubhouse-ea-link span{padding-left:8px;color:var(--blue)}
+.clubhouse-dashboard{border-top:3px solid var(--blue);background:#091a33}
+.clubhouse-overview{display:grid;grid-template-columns:1fr minmax(270px,.72fr);gap:24px;padding:26px 28px 23px;border-bottom:1px solid #29466d}
+.clubhouse-identity{display:flex;align-items:center;gap:18px;min-width:0}
+.clubhouse-monogram{position:relative;display:grid;place-items:center;flex:0 0 76px;width:76px;height:76px;border:1px solid #52749e;background:#10294d;color:#f4f7ff;font:900 31px/.9 var(--display);letter-spacing:-1px}
+.clubhouse-monogram:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:4px;background:var(--blue)}
+.clubhouse-monogram span{position:absolute;right:5px;top:5px;color:#8dbdf1;font:800 9px var(--body);letter-spacing:0}
+.clubhouse-identity-copy{min-width:0}
+.clubhouse-identity-copy h3{display:flex;align-items:center;gap:10px;margin:6px 0 4px;font:900 32px/.95 var(--display)}
+.clubhouse-identity-copy p{margin:0;color:#aebfd6;font-size:11px;line-height:1.5}
+.club-status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#77d69b;box-shadow:0 0 0 3px #77d69b22}
+.clubhouse-record{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-left:24px;border-left:1px solid #29466d}
+.clubhouse-record-figures{display:flex;align-items:center;gap:9px;margin-top:9px}
+.clubhouse-record-figures strong{font:900 42px/.9 var(--display);font-variant-numeric:tabular-nums}
+.clubhouse-record-figures i{color:#6684aa;font:normal 19px var(--body)}
+.clubhouse-record-legend{display:flex;gap:22px;margin-top:9px;color:#8fa9c9;font-size:8px;font-weight:800;letter-spacing:.9px}
+.clubhouse-record-side{display:grid;gap:3px;min-width:85px;padding-left:16px;border-left:1px solid #29466d}
+.clubhouse-record-side strong{margin:0 0 7px;color:#fff;font:900 25px/1 var(--display);font-variant-numeric:tabular-nums}
+.clubhouse-statline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid #29466d}
+.clubhouse-statline .club-stat{padding:17px 22px;border-right:1px solid #29466d}
+.clubhouse-statline .club-stat:last-child{border-right:0}
+.clubhouse-statline .club-stat span{color:#91a9c8;font-size:8px;letter-spacing:1px}
+.clubhouse-statline .club-stat strong{margin-top:5px;font:900 27px/1 var(--display);font-variant-numeric:tabular-nums}
+.clubhouse-content-grid{display:grid;grid-template-columns:minmax(260px,.82fr) minmax(0,1.45fr)}
+.clubhouse-results,.clubhouse-squad{min-width:0;padding:23px 24px 22px}
+.clubhouse-results{border-right:1px solid #29466d}
+.clubhouse-section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:15px}
+.clubhouse-section-heading h3{margin:5px 0 0;font:900 23px/.95 var(--display);letter-spacing:.2px}
+.clubhouse-section-note{color:#829bbd;font-size:8px;font-weight:800;letter-spacing:.8px;text-align:right}
+.clubhouse-results-list{display:grid}
+.clubhouse-match{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #203b60}
+.clubhouse-match-outcome{display:grid;place-items:center;width:31px;height:31px;border:1px solid #38577c;color:#dceaff;font:900 13px var(--display)}
+.clubhouse-match.is-win .clubhouse-match-outcome{border-color:#438c70;color:#8de0b3}
+.clubhouse-match.is-draw .clubhouse-match-outcome{border-color:#7f83a0;color:#c1c7df}
+.clubhouse-match.is-loss .clubhouse-match-outcome{border-color:#a45d66;color:#ff9eaa}
+.clubhouse-match-main{min-width:0}
+.clubhouse-match-opponent{overflow-wrap:anywhere;color:#eaf1fb;font-size:11px;font-weight:700}
+.clubhouse-match-date{margin-top:3px;color:#829bbd;font-size:9px}
+.clubhouse-match-score{white-space:nowrap;color:#fff;font:900 22px/1 var(--display);font-variant-numeric:tabular-nums}
+.clubhouse-squad{padding-left:25px}
+.clubhouse-table-wrap{width:100%;overflow-x:auto}
+.clubhouse-squad-table{width:100%;min-width:450px;border-collapse:collapse}
+.clubhouse-squad-table thead th{padding:9px 8px;background:#10264a;color:#9db8da;text-align:right;font-size:8px;letter-spacing:.8px}
+.clubhouse-squad-table thead th:first-child,.clubhouse-squad-table tbody td:first-child{text-align:left}
+.clubhouse-squad-table tbody td{padding:10px 8px;border-bottom:1px solid #203b60;color:#dce8f8;text-align:right;font-size:10px;font-variant-numeric:tabular-nums}
+.clubhouse-squad-table tbody tr:last-child td{border-bottom:0}
+.clubhouse-squad-table tbody td:first-child{max-width:155px;overflow-wrap:anywhere;color:#fff;font-weight:700}
+.clubhouse-squad-table tbody td:nth-child(2){color:#91add0;font-size:8px;font-weight:800;letter-spacing:.4px}
+.clubhouse-squad-table tbody td:last-child{color:#b9d8ff;font-weight:800}
+.clubhouse-table-note{margin:11px 0 0;color:#829bbd;font-size:9px;line-height:1.5}
+.clubhouse-footer{display:flex;justify-content:space-between;gap:15px;padding:13px 24px;border-top:1px solid #29466d;color:#849bb9;font-size:8px;letter-spacing:.5px}
+.clubhouse-footer span:first-child{color:#b9cce4}
+.club-empty{padding:14px 0;color:#9db2ce;font-size:11px}
+@media(max-width:820px){.clubhouse-overview{grid-template-columns:1fr;gap:20px}.clubhouse-record{padding:18px 0 0;border-left:0;border-top:1px solid #29466d}.clubhouse-content-grid{grid-template-columns:1fr}.clubhouse-results{border-right:0;border-bottom:1px solid #29466d}.clubhouse-squad{padding-left:24px}}
+@media(max-width:560px){#proclubs{padding-top:48px;padding-bottom:52px}.clubhouse-heading{align-items:flex-start;flex-direction:column;gap:13px}.clubhouse-heading h2{font-size:48px}.clubhouse-overview{padding:20px 16px}.clubhouse-monogram{flex-basis:60px;width:60px;height:60px;font-size:25px}.clubhouse-identity-copy h3{font-size:27px}.clubhouse-record{gap:10px}.clubhouse-record-figures{gap:6px}.clubhouse-record-figures strong{font-size:35px}.clubhouse-record-side{min-width:73px;padding-left:10px}.clubhouse-statline{grid-template-columns:repeat(2,minmax(0,1fr))}.clubhouse-statline .club-stat{padding:14px 16px;border-bottom:1px solid #29466d}.clubhouse-statline .club-stat:nth-child(2){border-right:0}.clubhouse-statline .club-stat:nth-child(n+3){border-bottom:0}.clubhouse-results,.clubhouse-squad{padding:20px 16px}.clubhouse-squad{padding-left:16px}.clubhouse-footer{flex-direction:column;padding:12px 16px}.clubhouse-section-heading h3{font-size:21px}}
+@media(prefers-reduced-motion:reduce){#proclubs *{scroll-behaviour:auto!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -532,108 +597,78 @@ footer{padding:28px 0;color:#8ea7c8;font-size:10px;display:flex;justify-content:
 <div class="archive-head"><h3 class="subhead">Past events</h3><small id="hostedEventsCount">LOADING EVENTS</small></div>
 <div class="hosted-events-grid" id="hostedEventsGrid"></div>
 </section>
-<section class="section wrap" id="proclubs">
- <div class="section-head">
+<section class="section wrap" id="proclubs" aria-labelledby="clubsHeading">
+ <div class="clubhouse-heading">
   <div>
-   <div class="eyebrow">
-    <span class="eyebrow-line">
-    </span>
-    THE CLUBHOUSE
-   </div>
-   <h2>
-    TTDM
-    <span class="accent">
-     UNITED.
-    </span>
-   </h2>
+   <p class="clubhouse-kicker">EA SPORTS FC 27 · PRO CLUBS</p>
+   <h2 id="clubsHeading">TTDM UNITED</h2>
+   <p class="clubhouse-intro">The club, the numbers and the people behind them.</p>
   </div>
-  <p class="section-intro">
-   The FC 27 Clubs home for TTDM United. Check the squad, team record and recent results, powered by EA's publicly accessible club data.
-  </p>
+  <a class="clubhouse-ea-link" href="https://www.ea.com/games/ea-sports-fc/clubs/rankings" target="_blank" rel="noopener noreferrer">EA CLUBS RANKINGS <span aria-hidden="true">↗</span></a>
  </div>
- <div class="proclubs-panel">
-  <div class="proclubs-top">
-   <div>
-    <span class="panel-kicker">
-     EA SPORTS FC 27 · CLUBS
-    </span>
-    <h3 id="clubStatusTitle">
-     TTDM United
-     <span class="club-status-dot">
-     </span>
-    </h3>
-    <p id="clubStatusMessage">
-     Club statistics will appear here once the data sync is enabled.
-    </p>
+
+ <div class="clubhouse-dashboard">
+  <div class="clubhouse-overview">
+   <div class="clubhouse-identity">
+    <div class="clubhouse-monogram" aria-hidden="true">TU<span>27</span></div>
+    <div class="clubhouse-identity-copy">
+     <span class="clubhouse-label">CLUB OVERVIEW</span>
+     <h3 id="clubStatusTitle">TTDM United <span class="club-status-dot" aria-hidden="true"></span></h3>
+     <p id="clubStatusMessage">Loading the latest club data…</p>
+    </div>
+   </div>
+   <div class="clubhouse-record">
+    <div class="clubhouse-record-main">
+     <span class="clubhouse-label">LEAGUE RECORD</span>
+     <div class="clubhouse-record-figures" id="clubRecordFigures"><strong>—</strong><i>–</i><strong>—</strong><i>–</i><strong>—</strong></div>
+     <div class="clubhouse-record-legend"><span>WINS</span><span>DRAWS</span><span>LOSSES</span></div>
+    </div>
+    <div class="clubhouse-record-side">
+     <span class="clubhouse-label">MATCHES PLAYED</span>
+     <strong id="clubGamesPlayed">—</strong>
+     <span class="clubhouse-label">WIN RATE</span>
+     <strong id="clubWinRate">—</strong>
+    </div>
    </div>
   </div>
-  <div class="club-stats" id="clubStats">
-   <div class="club-stat">
-    <span>
-     WINS
-    </span>
-    <strong>
-     —
-    </strong>
-   </div>
-   <div class="club-stat">
-    <span>
-     DRAWS
-    </span>
-    <strong>
-     —
-    </strong>
-   </div>
-   <div class="club-stat">
-    <span>
-     LOSSES
-    </span>
-    <strong>
-     —
-    </strong>
-   </div>
-   <div class="club-stat">
-    <span>
-     GOALS
-    </span>
-    <strong>
-     —
-    </strong>
-   </div>
-   <div class="club-stat">
-    <span>
-     SKILL RATING
-    </span>
-    <strong>
-     —
-    </strong>
-   </div>
+
+  <div class="clubhouse-statline" id="clubStats" aria-label="Club statistics">
+   <div class="club-stat"><span>GOALS SCORED</span><strong>—</strong></div>
+   <div class="club-stat"><span>GOALS CONCEDED</span><strong>—</strong></div>
+   <div class="club-stat"><span>GOAL DIFFERENCE</span><strong>—</strong></div>
+   <div class="club-stat"><span>SKILL RATING</span><strong>—</strong></div>
   </div>
-  <div class="club-subhead">
-   <h4>
-    RECENT RESULTS
-   </h4>
-   <span>
-    LAST 5 LEAGUE MATCHES
-   </span>
+
+  <div class="clubhouse-content-grid">
+   <section class="clubhouse-results" aria-labelledby="clubResultsHeading">
+    <div class="clubhouse-section-heading">
+     <div><span class="clubhouse-label">FORM GUIDE</span><h3 id="clubResultsHeading">LATEST RESULTS</h3></div>
+     <span class="clubhouse-section-note">MOST RECENT FIRST</span>
+    </div>
+    <div class="clubhouse-results-list" id="recentResults">
+     <p class="club-empty">Loading recent matches…</p>
+    </div>
+   </section>
+   <section class="clubhouse-squad" aria-labelledby="clubSquadHeading">
+    <div class="clubhouse-section-heading">
+     <div><span class="clubhouse-label">THE PLAYERS</span><h3 id="clubSquadHeading">SQUAD STATISTICS</h3></div>
+     <span class="clubhouse-section-note" id="squadCount">— PLAYERS</span>
+    </div>
+    <div class="clubhouse-table-wrap">
+     <table class="clubhouse-squad-table">
+      <thead><tr><th scope="col">PLAYER</th><th scope="col">POS</th><th scope="col">APP</th><th scope="col">G</th><th scope="col">A</th><th scope="col">RTG</th></tr></thead>
+      <tbody id="squadRows"><tr><td colspan="6">Loading squad statistics…</td></tr></tbody>
+     </table>
+    </div>
+    <p class="clubhouse-table-note">Appearances, goals, assists and match ratings from the latest available EA club snapshot.</p>
+   </section>
   </div>
-  <div class="recent-results" id="recentResults">
-   <p class="club-empty">
-    Recent match results will appear here after the first successful sync.
-   </p>
-  </div>
-  <div class="club-foot">
-   <span id="clubUpdated">
-    Data sync not yet run
-   </span>
-   <a href="https://www.ea.com/games/ea-sports-fc/clubs/rankings" rel="noopener noreferrer" target="_blank">
-    FIND CLUBS ON EA 
-   </a>
+
+  <div class="clubhouse-footer">
+   <span id="clubUpdated">Checking latest data…</span>
+   <span>DATA FROM EA SPORTS FC · COMMUNITY-MADE, UNOFFICIAL</span>
   </div>
  </div>
- <p class="fine-print">
-  Stats are sourced from EA's undocumented public endpoints and may be delayed or unavailable. This is a community-made feature and is not affiliated with or endorsed by EA.
- </p>
 </section>
 <section id="milestones">
 <div class="section-head"><h2>THE <span style="color:var(--blue)">MILESTONES.</span></h2><p>Community growth, recorded as it happened.</p></div>
