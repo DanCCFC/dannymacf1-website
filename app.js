@@ -1602,19 +1602,52 @@ function renderProClubs(data){
   const squadCount=document.getElementById('squadCount');
   const resultsEl=document.getElementById('recentResults');
   const updatedEl=document.getElementById('clubUpdated');
-  if(!title||!message||!statsEl||!resultsEl)return;
-  title.textContent=(data.clubName||'TTDM United')+' ';
-  const dot=document.createElement('span');dot.className='club-status-dot';title.appendChild(dot);
-  if(!data.configured){message.textContent=data.message||'Club data has not synced yet. Check the GitHub Actions workflow.';squadRows.innerHTML='<tr><td colspan="6">No squad data available yet.</td></tr>';squadCount.textContent='Awaiting data';resultsEl.innerHTML='<p class="club-empty">No match data available yet.</p>';return;}
+  if(!title||!message||!statsEl||!squadRows||!resultsEl)return;
+  title.replaceChildren(document.createTextNode((data.clubName||'TTDM United')+' '));
+  const dot=document.createElement('span');dot.className='club-status-dot';dot.setAttribute('aria-hidden','true');title.appendChild(dot);
+  if(!data.configured){
+    message.textContent=data.message||'Club data has not synced yet. Check the GitHub Actions workflow.';
+    squadRows.innerHTML='<tr><td colspan="6">No squad data available yet.</td></tr>';
+    if(squadCount)squadCount.textContent='AWAITING DATA';
+    resultsEl.innerHTML='<p class="club-empty">No match data available yet.</p>';
+    return;
+  }
   const s=data.stats||{};
-  message.textContent=`Club ID ${data.clubId} · Division ${safeText(s.currentDivision)} · ${safeText(s.gamesPlayed)} league matches recorded`;
-  const values=[['WINS',s.wins],['DRAWS',s.draws],['LOSSES',s.losses],['GOALS',s.goals],['SKILL RATING',s.skillRating]];
+  const games=Number(s.gamesPlayed)||0,wins=Number(s.wins)||0,draws=Number(s.draws)||0,losses=Number(s.losses)||0;
+  message.textContent='Club ID '+safeText(data.clubId)+' · Division '+safeText(s.currentDivision||'Not listed');
+  const record=document.getElementById('clubRecordFigures');
+  if(record)record.innerHTML='<strong>'+wins+'</strong><i>–</i><strong>'+draws+'</strong><i>–</i><strong>'+losses+'</strong>';
+  const gamesEl=document.getElementById('clubGamesPlayed'),rateEl=document.getElementById('clubWinRate');
+  if(gamesEl)gamesEl.textContent=games.toLocaleString('en-GB');
+  if(rateEl)rateEl.textContent=games?(wins/games*100).toFixed(1)+'%':'—';
+  const gd=(Number(s.goals)||0)-(Number(s.goalsAgainst)||0);
+  const values=[['GOALS SCORED',s.goals],['GOALS CONCEDED',s.goalsAgainst],['GOAL DIFFERENCE',(gd>0?'+':'')+gd],['SKILL RATING',s.skillRating]];
   statsEl.replaceChildren();
-  values.forEach(([label,value])=>{const card=document.createElement('div');card.className='club-stat';const lab=document.createElement('span');lab.textContent=label;const val=document.createElement('strong');val.textContent=safeText(value);card.append(lab,val);statsEl.appendChild(card)});
-  const matches=Array.isArray(data.matches)?data.matches.slice(0,5):[];resultsEl.replaceChildren();
+  values.forEach(([label,value])=>{const card=document.createElement('div');card.className='club-stat';const lab=document.createElement('span');lab.textContent=label;const val=document.createElement('strong');val.textContent=value==null?'—':String(value);card.append(lab,val);statsEl.appendChild(card)});
+  const matches=Array.isArray(data.matches)?data.matches.slice(0,5):[];
+  resultsEl.replaceChildren();
   if(!matches.length){const empty=document.createElement('p');empty.className='club-empty';empty.textContent='EA has not returned recent league matches yet.';resultsEl.appendChild(empty)}
-  matches.forEach(m=>{const card=document.createElement('article');card.className='result-card';const outcome=document.createElement('div');outcome.className='result-outcome';outcome.textContent=safeText(m.result);const score=document.createElement('div');score.className='result-score';score.textContent=`${safeText(m.goals)} – ${safeText(m.goalsAgainst)}`;const opp=document.createElement('div');opp.className='result-opponent';opp.textContent=safeText(m.opponent);const date=document.createElement('div');date.className='result-date';date.textContent=m.timestamp?new Date(Number(m.timestamp)*1000).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'Recent match';card.append(outcome,score,opp,date);resultsEl.appendChild(card)});
-  if(updatedEl)updatedEl.textContent=data.updatedAt?'Last synced '+new Date(data.updatedAt).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'}):'Last sync time unavailable';
+  matches.forEach(m=>{
+    const result=String(m.result||'').toUpperCase();
+    const row=document.createElement('article');row.className='clubhouse-match '+(result==='WIN'?'is-win':result==='LOSS'?'is-loss':'is-draw');
+    const badge=document.createElement('span');badge.className='clubhouse-match-outcome';badge.textContent=result==='WIN'?'W':result==='LOSS'?'L':'D';badge.setAttribute('aria-label',result||'Result');
+    const main=document.createElement('div');main.className='clubhouse-match-main';
+    const opponent=document.createElement('div');opponent.className='clubhouse-match-opponent';opponent.textContent=safeText(m.opponent||'Unknown opponent');
+    const date=document.createElement('div');date.className='clubhouse-match-date';date.textContent=m.timestamp?new Date(Number(m.timestamp)*1000).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'Date unavailable';
+    main.append(opponent,date);
+    const score=document.createElement('strong');score.className='clubhouse-match-score';score.textContent=safeText(m.goals)+' – '+safeText(m.goalsAgainst);score.setAttribute('aria-label','Score '+m.goals+' to '+m.goalsAgainst);
+    row.append(badge,main,score);resultsEl.appendChild(row);
+  });
+  const players=Array.isArray(data.players)?data.players.filter(p=>Number(p.gamesPlayed)>0).sort((a,b)=>Number(b.gamesPlayed)-Number(a.gamesPlayed)||Number(b.goals)-Number(a.goals)): [];
+  squadRows.replaceChildren();
+  if(!players.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.textContent='No player appearances in the latest snapshot.';tr.appendChild(td);squadRows.appendChild(tr)}
+  players.forEach(p=>{
+    const tr=document.createElement('tr');
+    [p.name||'Unknown',p.position||'—',p.gamesPlayed??0,p.goals??0,p.assists??0,p.rating||'—'].forEach((value,index)=>{const td=document.createElement('td');td.textContent=String(value);if(index===0)td.setAttribute('scope','row');tr.appendChild(td)});
+    squadRows.appendChild(tr);
+  });
+  if(squadCount)squadCount.textContent=players.length+' ACTIVE PLAYERS';
+  if(updatedEl)updatedEl.textContent=data.updatedAt?'LAST SYNCED '+new Date(data.updatedAt).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'}):'LAST SYNC TIME UNAVAILABLE';
 }
 async function refreshProClubs(){
   try{const response=await fetch('./proclubs.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw new Error('Pro Clubs data unavailable');renderProClubs(await response.json())}
