@@ -217,7 +217,7 @@ footer{padding:28px 0;color:#8ea7c8;font-size:10px;display:flex;justify-content:
 <div class="wrap">
 <header>
 <a class="brand" href="#"><img src="https://raw.githubusercontent.com/DanCCFC/dannymacf1-website/main/assets/dannymacf1-horizontal.png" alt="DannyMacF1"></a>
-<nav aria-label="Main navigation"><a href="#championship">Championship</a><a href="#tournaments">Tournaments</a><a href="#events">Past events</a><a href="#milestones">Milestones</a></nav>
+<nav aria-label="Main navigation"><a href="#championship">Championship</a><a href="#tournaments">Tournaments</a><a href="#events">Past events</a><a href="#proclubs">FC 27 Clubs</a><a href="#milestones">Milestones</a></nav>
 </header>
 <main>
 <div class="hero">
@@ -238,6 +238,109 @@ footer{padding:28px 0;color:#8ea7c8;font-size:10px;display:flex;justify-content:
 <div class="section-head"><h2>HOSTED <span style="color:var(--blue)">RACES.</span></h2><p>Race events hosted by DannyMacF1. Open an event to switch between qualifying, race and sprint-session results.</p></div>
 <div class="archive-head"><h3 class="subhead">Past events</h3><small id="hostedEventsCount">LOADING EVENTS</small></div>
 <div class="hosted-events-grid" id="hostedEventsGrid"></div>
+</section>
+<section class="section wrap" id="proclubs">
+ <div class="section-head">
+  <div>
+   <div class="eyebrow">
+    <span class="eyebrow-line">
+    </span>
+    THE CLUBHOUSE
+   </div>
+   <h2>
+    TTDM
+    <span class="accent">
+     UNITED.
+    </span>
+   </h2>
+  </div>
+  <p class="section-intro">
+   The FC 27 Clubs home for TTDM United. Check the squad, team record and recent results, powered by EA's publicly accessible club data.
+  </p>
+ </div>
+ <div class="proclubs-panel">
+  <div class="proclubs-top">
+   <div>
+    <span class="panel-kicker">
+     EA SPORTS FC 27 · CLUBS
+    </span>
+    <h3 id="clubStatusTitle">
+     TTDM United
+     <span class="club-status-dot">
+     </span>
+    </h3>
+    <p id="clubStatusMessage">
+     Club statistics will appear here once the data sync is enabled.
+    </p>
+   </div>
+  </div>
+  <div class="club-stats" id="clubStats">
+   <div class="club-stat">
+    <span>
+     WINS
+    </span>
+    <strong>
+     —
+    </strong>
+   </div>
+   <div class="club-stat">
+    <span>
+     DRAWS
+    </span>
+    <strong>
+     —
+    </strong>
+   </div>
+   <div class="club-stat">
+    <span>
+     LOSSES
+    </span>
+    <strong>
+     —
+    </strong>
+   </div>
+   <div class="club-stat">
+    <span>
+     GOALS
+    </span>
+    <strong>
+     —
+    </strong>
+   </div>
+   <div class="club-stat">
+    <span>
+     SKILL RATING
+    </span>
+    <strong>
+     —
+    </strong>
+   </div>
+  </div>
+  <div class="club-subhead">
+   <h4>
+    RECENT RESULTS
+   </h4>
+   <span>
+    LAST 5 LEAGUE MATCHES
+   </span>
+  </div>
+  <div class="recent-results" id="recentResults">
+   <p class="club-empty">
+    Recent match results will appear here after the first successful sync.
+   </p>
+  </div>
+  <div class="club-foot">
+   <span id="clubUpdated">
+    Data sync not yet run
+   </span>
+   <a href="https://www.ea.com/games/ea-sports-fc/clubs/rankings" rel="noopener noreferrer" target="_blank">
+    FIND CLUBS ON EA 
+   </a>
+  </div>
+ </div>
+ <p class="fine-print">
+  Stats are sourced from EA's undocumented public endpoints and may be delayed or unavailable. This is a community-made feature and is not affiliated with or endorsed by EA.
+ </p>
 </section>
 <section id="milestones">
 <div class="section-head"><h2>THE <span style="color:var(--blue)">MILESTONES.</span></h2><p>Community growth, recorded as it happened.</p></div>
