@@ -3,7 +3,7 @@
   "clubName": "TTDM United",
   "clubId": "155779",
   "platform": "common-gen5",
-  "updatedAt": "2027-01-02T17:00:06.305656+00:00",
+  "updatedAt": "2027-01-02T17:21:44.518701+00:00",
   "stats": {
     "wins": 13,
     "draws": 4,
@@ -12,7 +12,7 @@
     "goalsAgainst": 52,
     "gamesPlayed": 23,
     "skillRating": "1624",
-    "currentDivision": "4"
+    "currentDivision": "5"
   },
   "players": [
     {
@@ -238,35 +238,45 @@
       "goals": 5,
       "goalsAgainst": 1,
       "result": "WIN",
-      "timestamp": 1798757560
+      "timestamp": 1798757560,
+      "clubScorers": [],
+      "opponentScorers": []
     },
     {
       "opponent": "Kaka Kicks FC",
       "goals": 3,
       "goalsAgainst": 2,
       "result": "WIN",
-      "timestamp": 1798756737
+      "timestamp": 1798756737,
+      "clubScorers": [],
+      "opponentScorers": []
     },
     {
       "opponent": "§NÜ§",
       "goals": 3,
       "goalsAgainst": 2,
       "result": "WIN",
-      "timestamp": 1798755459
+      "timestamp": 1798755459,
+      "clubScorers": [],
+      "opponentScorers": []
     },
     {
       "opponent": "Dearest Daddies",
       "goals": 1,
       "goalsAgainst": 4,
       "result": "LOSS",
-      "timestamp": 1798753900
+      "timestamp": 1798753900,
+      "clubScorers": [],
+      "opponentScorers": []
     },
     {
       "opponent": "Geeked fc2",
       "goals": 2,
       "goalsAgainst": 1,
       "result": "WIN",
-      "timestamp": 1798752628
+      "timestamp": 1798752628,
+      "clubScorers": [],
+      "opponentScorers": []
     }
   ]
 }
