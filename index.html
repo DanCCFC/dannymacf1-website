@@ -637,6 +637,29 @@ footer{padding:28px 0;color:#8ea7c8;font-size:10px;display:flex;justify-content:
 .clubhouse-identity-copy #clubStatusMessage{font:900 24px/.95 var(--display);color:#f4f7ff;letter-spacing:.3px}
 @media(max-width:560px){.clubhouse-division-line{min-height:62px}.clubhouse-division-badge{width:62px;height:62px;flex-basis:62px}.clubhouse-identity-copy #clubStatusMessage{font-size:22px}}
 
+/* Click-through match reports, styled like a compact football scoreboard. */
+.clubhouse-match{cursor:pointer;width:100%;background:transparent;color:inherit;text-align:left;border-left:0;border-right:0;border-bottom:0;font:inherit}
+.clubhouse-match:hover{background:#10264a}
+.clubhouse-match:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.club-match-modal[hidden]{display:none}
+.club-match-modal{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:18px;background:rgba(2,8,20,.86);backdrop-filter:blur(7px)}
+.club-match-dialog{position:relative;width:min(760px,100%);padding:30px;background:#202329;border:1px solid #414650;color:#f4f5f7;box-shadow:0 25px 80px #0008}
+.club-match-close{position:absolute;top:8px;right:12px;border:0;background:transparent;color:#fff;font-size:30px;cursor:pointer}
+.club-match-meta{display:flex;justify-content:space-between;gap:20px;padding-right:35px;color:#aeb4c0;font-size:12px}
+.club-match-scoreboard{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:24px;padding:30px 0 10px}
+.club-match-team{display:flex;align-items:center;justify-content:space-between;gap:18px;min-width:0}
+.club-match-team-away{flex-direction:row-reverse}
+.club-match-team-name{font-size:clamp(15px,2.4vw,22px);font-weight:600;overflow-wrap:anywhere}
+.club-match-team strong{font:500 clamp(42px,7vw,58px)/1 var(--body);font-variant-numeric:tabular-nums}
+.club-match-dash{font-size:27px;color:#aeb4c0}
+.club-match-fulltime{text-align:center;color:#aeb4c0;font-size:10px;font-weight:800;letter-spacing:1.5px}
+.club-match-scorers{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:28px;padding-top:20px;border-top:1px solid #444a54}
+.club-match-scorers h4{margin:0 0 10px;color:#d8dde6;font-size:12px}
+.club-match-scorers ul{list-style:none;margin:0;padding:0}
+.club-match-scorers li{padding:5px 0;color:#c4c9d2;font-size:12px}
+.club-match-scorers li:empty{display:none}
+@media(max-width:560px){.club-match-dialog{padding:24px 17px}.club-match-scoreboard{gap:10px}.club-match-team{gap:8px}.club-match-team-name{font-size:14px}.club-match-team strong{font-size:38px}.club-match-scorers{gap:16px}}
+
 /* Keep the squad panel in proportion with the recent-results panel. */
 .clubhouse-table-wrap{max-height:270px;overflow:auto;overscroll-behaviour:contain}
 .clubhouse-squad-table thead{position:sticky;top:0;z-index:2}
@@ -746,6 +769,22 @@ footer{padding:28px 0;color:#8ea7c8;font-size:10px;display:flex;justify-content:
   </div>
  </div>
 </section>
+<div class="club-match-modal" id="clubMatchModal" hidden>
+ <section class="club-match-dialog" role="dialog" aria-modal="true" aria-labelledby="clubMatchTitle">
+  <button class="club-match-close" id="clubMatchClose" type="button" aria-label="Close match details">×</button>
+  <div class="club-match-meta"><span>TTDM UNITED · MATCH REPORT</span><span id="clubMatchDate">—</span></div>
+  <div class="club-match-scoreboard">
+   <div class="club-match-team"><span class="club-match-team-name" id="clubMatchTeamA">TTDM United</span><strong id="clubMatchGoalsA">0</strong></div>
+   <span class="club-match-dash">–</span>
+   <div class="club-match-team club-match-team-away"><span class="club-match-team-name" id="clubMatchTeamB">Opponent</span><strong id="clubMatchGoalsB">0</strong></div>
+  </div>
+  <div class="club-match-fulltime">FULL-TIME</div>
+  <div class="club-match-scorers">
+   <div><h4 id="clubMatchScorersAHeading">TTDM United</h4><ul id="clubMatchScorersA"><li>Goalscorer details unavailable</li></ul></div>
+   <div><h4 id="clubMatchScorersBHeading">Opponent</h4><ul id="clubMatchScorersB"><li>Goalscorer details unavailable</li></ul></div>
+  </div>
+ </section>
+</div>
 <section id="milestones">
 <div class="section-head"><h2>THE <span style="color:var(--blue)">MILESTONES.</span></h2><p>Community growth, recorded as it happened.</p></div>
 <ol class="timeline">
