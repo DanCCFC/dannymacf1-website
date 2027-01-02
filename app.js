@@ -1611,7 +1611,21 @@ function renderProClubs(data){
   }
   const s=data.stats||{};
   const games=Number(s.gamesPlayed)||0,wins=Number(s.wins)||0,draws=Number(s.draws)||0,losses=Number(s.losses)||0;
-  message.textContent='Club ID '+safeText(data.clubId)+' · Division '+safeText(s.currentDivision||'Not listed');
+  const division=Number(s.currentDivision)||0;
+  const divisionLabel=division>=1&&division<=6?'Division '+division:'Division unavailable';
+  message.textContent=divisionLabel;
+  const divisionBadge=document.getElementById('clubDivisionBadge');
+  if(divisionBadge){
+    if(division>=1&&division<=6){
+      divisionBadge.src='https://media.contentapi.ea.com/content/dam/eacom/fc/pro-clubs/divisioncrest'+division+'.png';
+      divisionBadge.alt='EA Division '+division+' crest';
+      divisionBadge.hidden=false;
+    }else{
+      divisionBadge.removeAttribute('src');
+      divisionBadge.alt='';
+      divisionBadge.hidden=true;
+    }
+  }
   const record=document.getElementById('clubRecordFigures');
   if(record)record.innerHTML='<strong>'+wins+'</strong><i>–</i><strong>'+draws+'</strong><i>–</i><strong>'+losses+'</strong>';
   const gamesEl=document.getElementById('clubGamesPlayed'),rateEl=document.getElementById('clubWinRate');
