@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" role="img" aria-labelledby="title desc">
+<title id="title">TTDM United crest</title>
+<desc id="desc">A navy and silver football club shield with interlocking TT and DM lettering and a football.</desc>
+<path d="M12 12H228V153C228 208 183 250 120 268C57 250 12 208 12 153Z" fill="#07152f" stroke="#d9e4f2" stroke-width="8"/>
+<path d="M24 24H216V151C216 197 179 232 120 249C61 232 24 197 24 151Z" fill="none" stroke="#7db8ff" stroke-width="3"/>
+<path d="M35 43H205V79H35Z" fill="#d9e4f2"/>
+<text x="120" y="68" text-anchor="middle" fill="#07152f" font-family="Arial,sans-serif" font-size="25" font-weight="900" letter-spacing="4">TTDM</text>
+<path d="M54 103H186" stroke="#7db8ff" stroke-width="3"/>
+<text x="120" y="174" text-anchor="middle" fill="#f4f7ff" font-family="Arial,sans-serif" font-size="83" font-weight="900" letter-spacing="-8">TU</text>
+<path d="M120 187L128 194L126 205L114 205L112 194Z" fill="#7db8ff"/>
+<circle cx="120" cy="220" r="18" fill="none" stroke="#d9e4f2" stroke-width="3"/>
+<path d="M120 202L127 211L124 222L113 222L109 211Z M102 214L109 211 M127 211L138 214 M113 222L107 235 M124 222L133 235" fill="none" stroke="#d9e4f2" stroke-width="2"/>
+</svg>
