@@ -51,6 +51,28 @@ tr:nth-child(1) td.pos,tr:nth-child(2) td.pos,tr:nth-child(3) td.pos{color:#fff}
 footer{padding:28px 0;color:#8ea7c8;font-size:10px;display:flex;justify-content:space-between;gap:20px}
 @media(max-width:760px){header{height:auto;min-height:72px;align-items:flex-start;padding:13px 0;gap:16px;flex-direction:column}nav{gap:17px;flex-wrap:wrap}.hero{grid-template-columns:1fr;padding:44px 0;gap:18px;min-height:0}.hero-title-bottom{gap:9px;white-space:normal;flex-wrap:wrap}.hero-lobbies{font-size:clamp(43px,10vw,64px)}.season-pack-logo{width:auto;height:clamp(43px,10vw,64px);max-width:44%;max-height:none;flex-basis:auto}.hero-image{height:280px;min-height:280px;margin:0 -22px}.hero-image img{min-height:280px;mask-image:linear-gradient(to right,transparent 0%,#000 24%);-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 24%)}.section-head{display:block}.section-head p{margin-top:13px}.event-row{grid-template-columns:42px 1fr;gap:5px 12px}.event-row .event-meta{grid-column:2}.event-link{grid-column:2;text-align:left}.event-title{font-size:22px}.tournament{grid-template-columns:75px 1fr}.tournament .btn{grid-column:2;width:max-content}.timeline:before{left:86px}.timeline li{grid-template-columns:67px 24px 1fr;gap:10px}.timeline .count{font-size:25px}.timeline .milestone-note{font-size:11px}footer{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*{scroll-behaviour:auto!important;transition:none!important}}
+
+/* Live data and interaction components */
+.hosted-events-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.hosted-event-card{display:grid;grid-template-columns:1fr auto;gap:8px 14px;text-align:left;padding:18px;background:var(--navy2);border:1px solid var(--rule);color:var(--white);cursor:pointer;font:inherit}
+.hosted-event-card:hover{border-color:var(--blue);background:#10264a}
+.hosted-event-card-top,.hosted-event-card-footer,.hosted-event-card-pills{grid-column:1/-1}
+.hosted-event-date,.hosted-event-card-footer{font-size:10px;font-weight:800;letter-spacing:1px;color:var(--blue)}
+.hosted-event-card-title{font:800 25px/1 var(--display)}
+.hosted-event-card-track{font-size:11px;color:var(--muted)}
+.hosted-event-card-pills{display:flex;gap:6px;flex-wrap:wrap}
+.hosted-event-card-pills span{font-size:9px;border:1px solid var(--rule);padding:4px 7px}
+.hosted-event-modal,.driver-profile-modal,.country-profile-modal,.dream-five-modal,.tier-list-modal,.driver-daily-modal{position:fixed;inset:0;z-index:1000;background:#020817dc;display:grid;place-items:center;padding:18px;overflow:auto}
+.hosted-event-modal[hidden],.driver-profile-modal[hidden],.country-profile-modal[hidden],.dream-five-modal[hidden],.tier-list-modal[hidden],.driver-daily-modal[hidden]{display:none}
+.hosted-event-dialog,.driver-profile-dialog,.country-profile-dialog,.dream-five-dialog,.tier-list-dialog,.driver-daily-dialog{position:relative;width:min(760px,100%);max-height:90vh;overflow:auto;background:var(--navy2);border:1px solid var(--rule);padding:28px;color:var(--white)}
+.hosted-event-close,.driver-profile-close,.country-profile-close{position:absolute;right:14px;top:10px;background:none;border:0;color:white;font-size:30px;cursor:pointer}
+.hosted-event-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.hosted-event-tabs button,.hosted-event-results button{background:transparent;border:1px solid var(--rule);color:var(--white);padding:9px 12px;cursor:pointer}
+.hosted-event-tabs button.active{background:var(--blue);color:var(--navy)}
+.hosted-event-results{overflow-x:auto}
+.hosted-event-results table{min-width:520px}
+.driver-profile-modal,.country-profile-modal,.dream-five-modal,.tier-list-modal,.driver-daily-modal{z-index:1001}
+@media(max-width:760px){.hosted-events-grid{grid-template-columns:1fr}.hosted-event-dialog,.driver-profile-dialog,.country-profile-dialog,.dream-five-dialog,.tier-list-dialog,.driver-daily-dialog{padding:20px}}
 </style>
 </head>
 <body>
@@ -67,16 +89,7 @@ footer{padding:28px 0;color:#8ea7c8;font-size:10px;display:flex;justify-content:
 <section id="championship">
 <div class="section-head"><h2>THE <span style="color:var(--blue)">CHAMPIONSHIP.</span></h2><p>Championship wins from the F1 26 lobbies, listed by total wins. Ties follow the order in which each driver first won.</p></div>
 <h3 class="subhead">Driver standings</h3>
-<div class="table-frame"><table><thead><tr><th>POS.</th><th>DRIVER / USERNAME</th><th>CHAMPIONSHIPS</th></tr></thead><tbody>
-<tr><td class="pos">01</td><td class="driver-name"><img class="flag" src="https://flagcdn.com/w40/gb.png" alt="Britain">Turbo</td><td><span class="wins">26</span><small> WINS</small></td></tr>
-<tr><td class="pos">02</td><td class="driver-name"><img class="flag" src="https://flagcdn.com/w40/gb-wls.png" alt="Wales">DannyMacF1</td><td><span class="wins">18</span><small> WINS</small></td></tr>
-<tr><td class="pos">03</td><td class="driver-name"><img class="flag" src="https://flagcdn.com/w40/gb.png" alt="Britain">Rhysvoaden1</td><td><span class="wins">10</span><small> WINS</small></td></tr>
-<tr><td class="pos">04</td><td class="driver-name"><img class="flag" src="https://flagcdn.com/w40/gb-sct.png" alt="Scotland">Roca F1</td><td><span class="wins">9</span><small> WINS</small></td></tr>
-<tr><td class="pos">05</td><td class="driver-name"><img class="flag" src="https://flagcdn.com/w40/gb.png" alt="Britain">zchxq</td><td><span class="wins">9</span><small> WINS</small></td></tr>
-<tr><td class="pos">06</td><td class="driver-name"><img class="flag" src="https://flagcdn.com/w40/ie.png" alt="Ireland">evthelegend46</td><td><span class="wins">8</span><small> WINS</small></td></tr>
-<tr><td class="pos">07</td><td class="driver-name"><img class="flag" src="https://flagcdn.com/w40/ie.png" alt="Ireland">chronic-teziq</td><td><span class="wins">7</span><small> WINS</small></td></tr>
-<tr><td class="pos">08</td><td class="driver-name"><img class="flag" src="https://flagcdn.com/w40/nl.png" alt="Netherlands">[AERT] Max Lorrai</td><td><span class="wins">4</span><small> WINS</small></td></tr>
-</tbody></table></div>
+<div class="table-frame"><table><thead><tr><th>POS.</th><th>DRIVER / USERNAME</th><th>CHAMPIONSHIPS</th></tr></thead><tbody id="leaderboardRows"></tbody></table></div>
 <div class="country-block"><h3 class="subhead">Championship wins by country</h3><div class="toggle"><button class="active" type="button">Total championships</button><button type="button">Average per driver</button></div><div class="table-frame"><table><thead><tr><th>POS.</th><th>COUNTRY</th><th>DRIVERS</th><th>CHAMPIONSHIPS</th></tr></thead><tbody><tr><td class="pos">01</td><td>England</td><td>17</td><td><span class="wins">62</span></td></tr><tr><td class="pos">02</td><td>Wales</td><td>2</td><td><span class="wins">19</span></td></tr><tr><td class="pos">03</td><td>Ireland</td><td>2</td><td><span class="wins">15</span></td></tr><tr><td class="pos">04</td><td>Scotland</td><td>2</td><td><span class="wins">12</span></td></tr><tr><td class="pos">05</td><td>Netherlands</td><td>3</td><td><span class="wins">8</span></td></tr><tr><td class="pos">06</td><td>Barbados</td><td>1</td><td><span class="wins">3</span></td></tr></tbody></table></div></div>
 </section>
 <section id="tournaments">
@@ -85,10 +98,8 @@ footer{padding:28px 0;color:#8ea7c8;font-size:10px;display:flex;justify-content:
 </section>
 <section id="events">
 <div class="section-head"><h2>HOSTED <span style="color:var(--blue)">RACES.</span></h2><p>Race events hosted by DannyMacF1. Open an event to switch between qualifying, race and sprint-session results.</p></div>
-<div class="archive-head"><h3 class="subhead">Past events</h3><small>EVENT ARCHIVE · RESULTS AVAILABLE</small></div>
-<a class="event-row" href="#"><span class="event-no">01</span><span><span class="event-date">6 AUGUST 2026</span><br><strong class="event-title">Japanese Grand Prix</strong><span class="event-track">Suzuka International Racing Course</span></span><span class="session-tags"><span>QUALIFYING</span><span>RACE</span></span><span class="event-link">VIEW RESULTS ↗</span></a>
-<a class="event-row" href="#"><span class="event-no">02</span><span><span class="event-date">20 AUGUST 2026</span><br><strong class="event-title">Canadian Grand Prix</strong><span class="event-track">Circuit Gilles-Villeneuve</span></span><span class="session-tags"><span>QUALIFYING</span><span>RACE</span></span><span class="event-link">VIEW RESULTS ↗</span></a>
-<p style="color:var(--muted);font-size:10px;margin-top:14px">Preview excerpt: the live site will retain the full archive and its existing event-results interaction.</p>
+<div class="archive-head"><h3 class="subhead">Past events</h3><small id="hostedEventsCount">LOADING EVENTS</small></div>
+<div class="hosted-events-grid" id="hostedEventsGrid"></div>
 </section>
 <section id="milestones">
 <div class="section-head"><h2>THE <span style="color:var(--blue)">MILESTONES.</span></h2><p>Community growth, recorded as it happened.</p></div>
@@ -103,6 +114,187 @@ footer{padding:28px 0;color:#8ea7c8;font-size:10px;display:flex;justify-content:
 </ol>
 </section>
 </main>
-<footer><span>DANNYMACF1 · F1 26 COMMUNITY</span><span>DESIGN PREVIEW · NOT CONNECTED TO LIVE DATA</span></footer>
+<footer><span>DANNYMACF1 · F1 26 COMMUNITY</span><span><a href="admin.html">ADMIN</a></span></footer>
 </div>
+  <!-- Hosted race results modal. -->
+  <div class="hosted-event-modal" id="hostedEventModal" hidden>
+   <section class="hosted-event-dialog" role="dialog" aria-modal="true" aria-labelledby="hostedEventModalTitle">
+    <button class="hosted-event-close" id="hostedEventClose" type="button" aria-label="Close event results">×</button>
+    <div class="hosted-event-modal-kicker">DANNYMACF1 · HOSTED EVENT</div>
+    <h2 id="hostedEventModalTitle">Race event</h2>
+    <p class="hosted-event-modal-meta" id="hostedEventModalMeta"></p>
+    <div class="hosted-event-tabs" id="hostedEventTabs" role="tablist" aria-label="Event sessions"></div>
+    <div class="hosted-event-results" id="hostedEventResults" role="region" aria-live="polite"></div>
+   </section>
+  </div>
+  <!-- Driver profile overlay: uses nationality flag/initials, never an invented portrait. -->
+  <div class="driver-profile-modal" id="driverProfileModal" hidden>
+   <section class="driver-profile-card" role="dialog" aria-modal="true" aria-labelledby="profileName">
+    <button class="driver-profile-close" id="driverProfileClose" type="button" aria-label="Close driver profile">×</button>
+    <div class="driver-profile-topline">DANNYMACF1 CHAMPIONSHIP · DRIVER PROFILE</div>
+    <div class="driver-profile-identity">
+     <div class="driver-profile-flag" id="profileFlag" aria-hidden="true"></div>
+     <div class="driver-profile-heading">
+      <p id="profileCountry">Nationality not added</p>
+      <div class="driver-profile-name-row">
+       <h2 id="profileName">Driver name</h2>
+       <span class="driver-number-badge" id="profileDriverNumber" hidden></span>
+      </div>
+      <span class="driver-profile-role-badge" id="profileRoleBadge" hidden></span>
+      <span class="driver-profile-role-badge is-partner-owner" id="profilePartnerBadge" hidden>OFFICIAL PARTNER - VITESSE RACING LEAGUE</span>
+     </div>
+    </div>
+    <div class="driver-profile-trophy">
+     <div class="driver-profile-trophy-count">
+      <strong id="profileChampionshipCount">0</strong>
+      <span id="profileChampionshipLabel">CHAMPIONSHIP WINS</span>
+     </div>
+    </div>
+    <div class="driver-profile-details">
+     <div class="driver-profile-detail"><span>GAMING PLATFORM</span><strong id="profilePlatform">Not added yet</strong></div>
+     <div class="driver-profile-detail"><span>FAVOURITE F1 TEAM</span><strong id="profileF1Team">Not added yet</strong></div>
+     <div class="driver-profile-detail"><span>FAVOURITE F1 DRIVER</span><strong id="profileF1Driver">Not added yet</strong></div>
+     <div class="driver-profile-detail"><span>FAVOURITE FOOTBALL TEAM</span><strong id="profileFootballTeam">Not added yet</strong></div>
+    </div>
+    <p class="driver-profile-note">Profile details will be added when the driver provides them.</p>
+   </section>
+  </div>
+  <!-- Country profile overlay: totals and driver breakdown for each nation. -->
+  <div class="country-profile-modal" id="countryProfileModal" hidden>
+   <section class="country-profile-card" role="dialog" aria-modal="true" aria-labelledby="countryProfileName">
+    <button class="driver-profile-close" id="countryProfileClose" type="button" aria-label="Close country profile">×</button>
+    <div class="driver-profile-topline">DANNYMACF1 CHAMPIONSHIP · COUNTRY PROFILE</div>
+    <div class="driver-profile-identity country-profile-identity">
+     <div class="driver-profile-flag" id="countryProfileFlag" aria-hidden="true"></div>
+     <div class="driver-profile-heading">
+      <p id="countryProfileMeta">REGISTERED DRIVERS</p>
+      <h2 id="countryProfileName">Country</h2>
+     </div>
+    </div>
+    <div class="driver-profile-trophy country-profile-trophy">
+     <div class="driver-profile-trophy-count country-profile-metric">
+      <strong id="countryProfileWinCount">0</strong>
+      <span id="countryProfileWinLabel">TOTAL CHAMPIONSHIPS</span>
+     </div>
+     <div class="driver-profile-trophy-count country-profile-metric">
+      <strong id="countryProfileAverageCount">0.00</strong>
+      <span>AVERAGE CHAMPIONSHIPS PER DRIVER</span>
+     </div>
+    </div>
+    <div class="country-profile-breakdown">
+     <div class="country-profile-breakdown-head">
+      <div>
+       <span class="country-profile-kicker">NATION BREAKDOWN</span>
+       <h3>DRIVER WINS</h3>
+      </div>
+      <div class="country-profile-view-toggle" role="group" aria-label="Choose driver breakdown view">
+       <button type="button" id="countryProfileListToggle" class="is-active" aria-pressed="true">List</button>
+       <button type="button" id="countryProfileChartToggle" aria-pressed="false">Pie chart</button>
+      </div>
+     </div>
+     <div id="countryProfileListView" class="country-profile-list-view">
+      <div id="countryProfileDriverList" class="country-profile-driver-list"></div>
+     </div>
+     <div id="countryProfileChartView" class="country-profile-chart-view" hidden>
+      <div class="country-profile-chart-layout">
+       <div id="countryProfilePie" class="country-profile-pie"></div>
+       <div id="countryProfileChartLegend" class="country-profile-chart-legend"></div>
+      </div>
+      <p id="countryProfileChartNote" class="country-profile-chart-note"></p>
+     </div>
+    </div>
+   </section>
+  </div>
+  <!-- TTDM Fantasy: build a five-driver squad within a £100m budget. -->
+  <div class="dream-five-modal" id="dreamFiveModal" hidden>
+   <section class="dream-five-dialog" role="dialog" aria-modal="true" aria-labelledby="dreamFiveTitle">
+    <button type="button" class="dream-five-close" id="closeDreamFive" aria-label="Close TTDM Fantasy">×</button>
+    <div class="dream-five-kicker">DANNYMACF1 · SQUAD BUILDER</div>
+    <h2 id="dreamFiveTitle">TTDM <span class="accent">FANTASY.</span></h2>
+    <p class="dream-five-intro">Pick five drivers using their current championship wins to set their price. Can you build the strongest squad without going over budget?</p>
+    <div class="dream-five-budget-panel">
+     <div><span>TRANSFER BUDGET</span><strong>£100m</strong></div>
+     <div><span>REMAINING</span><strong id="dreamFiveRemaining">£100m</strong></div>
+     <div><span>SQUAD</span><strong id="dreamFiveSquadCount">0 / 5</strong></div>
+    </div>
+    <div class="dream-five-budget-track" aria-hidden="true"><span id="dreamFiveBudgetFill"></span></div>
+    <div class="dream-five-pick-controls">
+     <div class="dream-five-field">
+      <label for="dreamFiveDriverSelect">CHOOSE A DRIVER</label>
+      <select id="dreamFiveDriverSelect"><option value="">Select a driver…</option></select>
+     </div>
+     <div class="dream-five-selected-price"><span>DRIVER PRICE</span><strong id="dreamFiveDriverPrice">—</strong></div>
+     <button type="button" class="button button-primary dream-five-add" id="addDreamFiveDriver" disabled>ADD TO SQUAD</button>
+    </div>
+    <p class="dream-five-pricing-note">Pricing rule: £5m base price + £2m for every current championship win. Prices update with the leaderboard data.</p>
+    <div class="dream-five-squad-heading"><h3>YOUR FIVE</h3><span id="dreamFiveSquadMessage">Choose your first driver</span></div>
+    <div class="dream-five-squad" id="dreamFiveSquad" aria-live="polite"></div>
+    <div class="dream-five-footer">
+     <button type="button" class="button button-ghost" id="exportDreamFive">EXPORT IMAGE</button>
+      <button type="button" class="button button-ghost" id="clearDreamFive">RESET SQUAD</button>
+     <p id="dreamFiveStatus" role="status"></p>
+    </div>
+   </section>
+  </div>
+  <!-- Tier list maker: choose leaderboard drivers, place them into tiers, and export a PNG. -->
+  <div class="tier-list-modal" id="tierListModal" hidden>
+   <section class="tier-list-dialog" role="dialog" aria-modal="true" aria-labelledby="tierListDialogTitle">
+    <button type="button" class="tier-list-close" id="closeTierListMaker" aria-label="Close tier list maker">×</button>
+    <div class="tier-list-kicker">DANNYMACF1 · DRIVER RANKINGS</div>
+    <h2 id="tierListDialogTitle">CREATE YOUR <span class="accent">TIER LIST.</span></h2>
+    <label class="tier-list-title-label" for="tierListTitleInput">TIER LIST TITLE</label>
+    <input id="tierListTitleInput" class="tier-list-title-input" type="text" maxlength="80" value="My F1 26 Driver Tier List" placeholder="Give your tier list a title">
+    <div class="tier-list-add-controls">
+     <div class="tier-list-field">
+      <label for="tierListDriverSelect">CHOOSE A DRIVER</label>
+      <select id="tierListDriverSelect"><option value="">Select a driver…</option></select>
+     </div>
+     <div class="tier-list-field tier-list-tier-field">
+      <label for="tierListTierSelect">PLACE IN TIER</label>
+      <select id="tierListTierSelect">
+       <option value="S">S Tier</option><option value="A">A Tier</option><option value="B">B Tier</option><option value="C">C Tier</option><option value="D">D Tier</option><option value="F">F Tier</option>
+      </select>
+     </div>
+     <button type="button" class="button button-primary tier-list-add-button" id="addTierListDriver">ADD DRIVER</button>
+    </div>
+    <p class="tier-list-help">Add drivers from the leaderboard, then change a driver's tier or remove them at any time. Each driver can appear once.</p>
+    <div class="tier-list-board" id="tierListBoard" aria-live="polite"></div>
+    <div class="tier-list-actions">
+     <span class="tier-list-count" id="tierListDriverCount">0 drivers added</span>
+     <div class="tier-list-action-buttons">
+      <button type="button" class="button button-ghost" id="clearTierList">CLEAR LIST</button>
+      <button type="button" class="button button-primary" id="exportTierListImage">EXPORT AS IMAGE ↓</button>
+     </div>
+    </div>
+    <p class="tier-list-status" id="tierListStatus" role="status"></p>
+   </section>
+  </div>
+  <!-- Daily driver guessing game. -->
+  <div class="driver-daily-modal" id="driverDailyModal" hidden>
+   <section class="driver-daily-dialog" role="dialog" aria-modal="true" aria-labelledby="driverDailyTitle">
+    <button type="button" class="driver-daily-close" id="closeDriverDaily" aria-label="Close Driver Daily">×</button>
+    <div class="driver-daily-kicker">DANNYMACF1 · DAILY CHALLENGE</div>
+    <h2 id="driverDailyTitle">DRIVER <span class="accent">DAILY.</span></h2>
+    <p class="driver-daily-intro">Guess the championship driver from three clues. You have five attempts to find today's answer.</p>
+    <div class="driver-daily-meta"><span id="driverDailyDate"></span><span id="driverDailyAttempts">5 GUESSES LEFT</span></div>
+    <div class="driver-daily-grid-wrap">
+     <div class="driver-daily-grid-head"><span>DRIVER</span><span>NATIONALITY</span><span>CHAMPIONSHIP WINS</span><span>GAMING PLATFORM</span></div>
+     <div id="driverDailyGrid" class="driver-daily-grid" aria-live="polite"></div>
+    </div>
+    <div class="driver-daily-controls">
+     <label for="driverDailyInput">YOUR GUESS</label>
+     <div class="driver-daily-input-row">
+      <input id="driverDailyInput" type="text" autocomplete="off" placeholder="Enter a driver username" maxlength="60">
+      <button type="button" class="button button-primary" id="driverDailySubmit">GUESS</button>
+     </div>
+     <div id="driverDailySuggestions" class="driver-daily-suggestions" hidden></div>
+    </div>
+    <p id="driverDailyStatus" class="driver-daily-status" role="status">Start typing a driver name or username.</p>
+    <div id="driverDailyResult" class="driver-daily-result" hidden></div>
+    <div class="driver-daily-footer"><span id="driverDailyStreak"></span></div>
+    <p class="driver-daily-credit">Credit to Evan for the idea 🐐</p>
+   </section>
+  </div>
+
+<script src="app.js?v=20270102-redesign"></script>
 </body></html>
