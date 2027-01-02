@@ -3,7 +3,7 @@
   "clubName": "TTDM United",
   "clubId": "155779",
   "platform": "common-gen5",
-  "updatedAt": "2027-01-02T17:21:44.518701+00:00",
+  "updatedAt": "2027-01-02T17:23:29.983425+00:00",
   "stats": {
     "wins": 13,
     "draws": 4,
@@ -239,7 +239,20 @@
       "goalsAgainst": 1,
       "result": "WIN",
       "timestamp": 1798757560,
-      "clubScorers": [],
+      "clubScorers": [
+        {
+          "name": "Alexgaitor",
+          "goals": 1
+        },
+        {
+          "name": "ParvFN",
+          "goals": 2
+        },
+        {
+          "name": "simbacb",
+          "goals": 2
+        }
+      ],
       "opponentScorers": []
     },
     {
@@ -248,7 +261,20 @@
       "goalsAgainst": 2,
       "result": "WIN",
       "timestamp": 1798756737,
-      "clubScorers": [],
+      "clubScorers": [
+        {
+          "name": "Alexgaitor",
+          "goals": 1
+        },
+        {
+          "name": "ParvFN",
+          "goals": 1
+        },
+        {
+          "name": "Kian2Cold",
+          "goals": 1
+        }
+      ],
       "opponentScorers": []
     },
     {
@@ -257,7 +283,16 @@
       "goalsAgainst": 2,
       "result": "WIN",
       "timestamp": 1798755459,
-      "clubScorers": [],
+      "clubScorers": [
+        {
+          "name": "ParvFN",
+          "goals": 1
+        },
+        {
+          "name": "simbacb",
+          "goals": 1
+        }
+      ],
       "opponentScorers": []
     },
     {
@@ -266,7 +301,12 @@
       "goalsAgainst": 4,
       "result": "LOSS",
       "timestamp": 1798753900,
-      "clubScorers": [],
+      "clubScorers": [
+        {
+          "name": "simbacb",
+          "goals": 1
+        }
+      ],
       "opponentScorers": []
     },
     {
@@ -275,7 +315,16 @@
       "goalsAgainst": 1,
       "result": "WIN",
       "timestamp": 1798752628,
-      "clubScorers": [],
+      "clubScorers": [
+        {
+          "name": "simbacb",
+          "goals": 1
+        },
+        {
+          "name": "Kian2Cold",
+          "goals": 1
+        }
+      ],
       "opponentScorers": []
     }
   ]
