@@ -106,7 +106,9 @@ def main():
              if str(first(club, "clubId")) == str(CLUB_ID)),
             {}
         )
-    current_division = first(division_record, "currentDivision", default="—")
+    # EA leaderboard API reports an internal index one higher than the in-game division.
+    raw_division = as_int(first(division_record, "currentDivision"), default=0)
+    current_division = str(raw_division - 1) if raw_division > 1 else "—"
 
     time.sleep(1)
     member_response = get_json(
