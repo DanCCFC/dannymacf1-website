@@ -73,6 +73,127 @@ footer{padding:28px 0;color:#8ea7c8;font-size:10px;display:flex;justify-content:
 .hosted-event-results table{min-width:520px}
 .driver-profile-modal,.country-profile-modal,.dream-five-modal,.tier-list-modal,.driver-daily-modal{z-index:1001}
 @media(max-width:760px){.hosted-events-grid{grid-template-columns:1fr}.hosted-event-dialog,.driver-profile-dialog,.country-profile-dialog,.dream-five-dialog,.tier-list-dialog,.driver-daily-dialog{padding:20px}}
+
+/* Championship table and driver profile styling for the redesigned homepage */
+#championship .driver {display:flex;align-items:center;gap:10px;min-width:0}
+#championship .driver-name,
+#championship button.driver-name,
+#championship .driver-profile-trigger {
+  display:inline-block;
+  appearance:none;
+  -webkit-appearance:none;
+  padding:0 !important;
+  margin:0;
+  border:0 !important;
+  border-radius:0;
+  outline-offset:4px;
+  background:transparent !important;
+  box-shadow:none !important;
+  color:var(--white) !important;
+  font:700 13px/1.35 var(--body) !important;
+  text-align:left;
+  cursor:pointer;
+}
+#championship .driver-name:hover,
+#championship .driver-profile-trigger:hover {
+  color:var(--blue) !important;
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+#championship .driver-flag {display:block;flex:0 0 30px;width:30px;height:20px;object-fit:cover;border-radius:2px}
+#championship .leaderboard-driver-row {cursor:pointer}
+#championship .leaderboard-driver-row:hover {background:#10264a}
+
+/* Driver profile modal — rebuilt to match the navy and blue redesign */
+.driver-profile-modal {
+  z-index:1100;
+  padding:20px;
+  background:rgba(2,8,20,.84);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+.driver-profile-card {
+  position:relative;
+  width:min(560px,100%);
+  max-height:min(820px,calc(100dvh - 40px));
+  overflow-y:auto;
+  padding:30px;
+  border:1px solid #31527b;
+  border-radius:5px;
+  background:linear-gradient(145deg,#10264a 0%,#07152f 78%);
+  color:var(--white);
+  box-shadow:0 28px 90px rgba(0,0,0,.5);
+}
+.driver-profile-close {
+  position:absolute;
+  top:13px;
+  right:15px;
+  width:38px;
+  height:38px;
+  padding:0;
+  border:1px solid #385b85;
+  border-radius:3px;
+  background:#0b1d3a;
+  color:var(--white);
+  font:400 26px/1 var(--body);
+  cursor:pointer;
+}
+.driver-profile-close:hover {background:#17365e;border-color:var(--blue)}
+.driver-profile-topline {
+  padding:0 48px 13px 0;
+  border-bottom:1px solid var(--rule);
+  color:var(--blue);
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:1.5px;
+}
+.driver-profile-identity {display:flex;align-items:center;gap:16px;margin:24px 0 20px;min-width:0}
+.driver-profile-flag {
+  display:grid;
+  place-items:center;
+  flex:0 0 58px;
+  width:58px;
+  height:46px;
+  border:1px solid #385b85;
+  background:#0b1d3a;
+}
+.driver-profile-flag img {display:block;width:42px;height:28px;object-fit:contain}
+.profile-initials {color:var(--blue);font:900 22px var(--display)}
+.driver-profile-heading {min-width:0;flex:1}
+.driver-profile-heading p {margin:0 0 5px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.driver-profile-name-row {display:flex;align-items:center;justify-content:flex-start;gap:12px;flex-wrap:wrap}
+.driver-profile-heading h2 {margin:0;color:var(--white);font:900 clamp(30px,6vw,42px)/.95 var(--display);overflow-wrap:anywhere}
+.driver-number-badge {
+  display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:38px;padding:0 8px;
+  border:1px solid var(--blue);background:var(--blue);color:var(--navy);
+  font:900 22px/.9 var(--display);
+}
+.driver-profile-role-badge {
+  display:inline-block;margin-top:8px;padding:5px 8px;border:1px solid #5279a5;
+  color:#c7def8;background:#0b1d3a;font-size:8px;font-weight:900;letter-spacing:.8px;
+}
+.driver-profile-role-badge.is-partner-owner {border-color:var(--blue);color:var(--blue)}
+.driver-profile-trophy {
+  display:flex;align-items:center;min-height:138px;padding:20px 24px;
+  border-top:2px solid var(--blue);border-bottom:1px solid var(--rule);
+  background:linear-gradient(100deg,rgba(125,184,255,.13),rgba(125,184,255,.025));
+}
+.driver-profile-trophy-count {display:flex;flex-direction:column;align-items:flex-start;gap:7px;width:auto;text-align:left}
+.driver-profile-trophy-count strong {color:var(--white);font:900 clamp(72px,15vw,104px)/.8 var(--display);font-variant-numeric:tabular-nums}
+.driver-profile-trophy-count span {color:var(--blue);font-size:9px;font-weight:900;letter-spacing:1.2px}
+.driver-profile-details {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:16px}
+.driver-profile-detail {min-width:0;padding:13px;border:1px solid #29466d;background:#0b1d3a}
+.driver-profile-detail span {display:block;margin-bottom:6px;color:var(--muted);font-size:8px;font-weight:900;letter-spacing:.9px;line-height:1.4}
+.driver-profile-detail strong {display:block;color:var(--white);font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.driver-profile-note {margin:14px 0 0;color:var(--muted);font-size:10px;line-height:1.5}
+@media(max-width:520px) {
+  .driver-profile-modal {padding:10px}
+  .driver-profile-card {max-height:calc(100dvh - 20px);padding:21px 16px}
+  .driver-profile-identity {gap:11px;margin:20px 0 16px}
+  .driver-profile-details {grid-template-columns:1fr}
+  .driver-profile-trophy {min-height:116px;padding:16px}
+}
+
 </style>
 </head>
 <body>
