@@ -1669,9 +1669,11 @@ function openClubMatch(match){
   set('clubMatchDate',match.timestamp?new Date(Number(match.timestamp)*1000).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'Date unavailable');
   set('clubMatchTeamA',clubName);set('clubMatchTeamB',opponent);
   set('clubMatchGoalsA',String(match.goals??'—'));set('clubMatchGoalsB',String(match.goalsAgainst??'—'));
-  set('clubMatchScorersAHeading',clubName);set('clubMatchScorersBHeading',opponent);
-  const fill=(id,scorers)=>{const list=document.getElementById(id);if(!list)return;list.replaceChildren();const entries=Array.isArray(scorers)?scorers:[];if(!entries.length){const li=document.createElement('li');li.textContent='Goalscorer details unavailable';list.appendChild(li);return;}entries.forEach(scorer=>{const li=document.createElement('li');li.textContent=scorer.minute?scorer.name+' '+scorer.minute+"'":scorer.name+(Number(scorer.goals)>1?' ('+scorer.goals+')':'');list.appendChild(li)})};
-  fill('clubMatchScorersA',match.clubScorers);fill('clubMatchScorersB',match.opponentScorers);
+  const scorerPanel=document.getElementById('clubMatchScorersPanel');
+  const scorerList=document.getElementById('clubMatchScorersA');
+  const scorers=Array.isArray(match.clubScorers)?match.clubScorers:[];
+  if(scorerList){scorerList.replaceChildren();scorers.forEach(scorer=>{const li=document.createElement('li');li.textContent=scorer.name+(Number(scorer.goals)>1?' ('+scorer.goals+')':'');scorerList.appendChild(li)})}
+  if(scorerPanel)scorerPanel.hidden=scorers.length===0;
   modal.hidden=false;document.body.style.overflow='hidden';
 }
 (function initClubMatchModal(){
