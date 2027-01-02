@@ -95,6 +95,20 @@ def main():
     )
 
     time.sleep(1)
+    division_response = get_json(
+        "currentSeasonLeaderboard/search",
+        {"clubName": CLUB_NAME}
+    )
+    division_record = {}
+    if isinstance(division_response, list):
+        division_record = next(
+            (club for club in division_response
+             if str(first(club, "clubId")) == str(CLUB_ID)),
+            {}
+        )
+    current_division = first(division_record, "currentDivision", default="—")
+
+    time.sleep(1)
     member_response = get_json(
         "members/stats", {"clubId": CLUB_ID}
     )
@@ -220,7 +234,7 @@ def main():
             "goalsAgainst": as_int(first(overall, "goalsAgainst")),
             "gamesPlayed": as_int(first(overall, "gamesPlayed")),
             "skillRating": first(overall, "skillRating", default="—"),
-            "currentDivision": first(overall, "currentDivision", default="—"),
+            "currentDivision": current_division,
         },
         "players": clean_members,
         "matches": recent,
