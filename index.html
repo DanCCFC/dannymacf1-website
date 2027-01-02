@@ -211,6 +211,299 @@ footer{padding:28px 0;color:#8ea7c8;font-size:10px;display:flex;justify-content:
 }
 
 
+
+/* Restored TTDM United clubhouse presentation */
+/* TTDM United FC Pro Clubs section */
+
+.proclubs-panel
+{
+  border:1px solid #29466d;
+  background:linear-gradient(145deg,#10264a,#07152f 70%);
+  overflow:hidden
+}
+
+.proclubs-top
+{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  padding:28px 30px;
+  border-bottom:1px solid #29466d
+}
+
+.proclubs-top h3
+{
+  font:800 32px var(--display);
+  margin:7px 0
+}
+
+.proclubs-top p
+{
+  font-size:11px;
+  color:var(--muted);
+  margin:0;
+  max-width:540px
+}
+
+.club-status-dot
+{
+  display:inline-block;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#7db8ff;
+  margin-left:9px;
+  vertical-align:middle;
+  box-shadow:0 0 0 4px #7db8ff22
+}
+
+.club-platform
+{
+  border:1px solid #35517b;
+  color:#a9cfff;
+  padding:10px 14px;
+  text-align:center;
+  font-size:8px;
+  line-height:1.7;
+  letter-spacing:1.5px;
+  white-space:nowrap
+}
+
+.club-platform b
+{
+  font-size:13px;
+  color:#fff
+}
+
+.club-stats
+{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  border-bottom:1px solid #263246
+}
+
+.club-stat
+{
+  padding:22px 18px;
+  border-right:1px solid #263246
+}
+
+.club-stat:last-child
+{
+  border-right:0
+}
+
+.club-stat span
+{
+  display:block;
+  font-size:8px;
+  letter-spacing:1.2px;
+  color:#aabbd6;
+  font-weight:800
+}
+
+.club-stat strong
+{
+  display:block;
+  font:800 30px var(--display);
+  margin-top:7px
+}
+
+.club-subhead
+{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:22px 28px 10px
+}
+
+.club-subhead h4
+{
+  font:800 18px var(--display);
+  margin:0;
+  letter-spacing:.7px
+}
+
+.club-subhead span
+{
+  font-size:8px;
+  color:#8e9db2;
+  letter-spacing:1px
+}
+
+.squad-table
+{
+  min-width:570px
+}
+
+.squad-table th
+{
+  background:transparent
+}
+
+.squad-table td
+{
+  padding-top:12px;
+  padding-bottom:12px
+}
+
+.squad-table td:first-child
+{
+  font:700 12px var(--font);
+  color:#f3f6fb;
+  width:auto
+}
+
+.squad-table td:not(:first-child)
+{
+  font-variant-numeric:tabular-nums
+}
+
+.recent-results
+{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:8px;
+  padding:4px 28px 24px
+}
+
+.result-card
+{
+  border:1px solid #29466d;
+  background:#0b1d3a;
+  padding:13px 10px;
+  text-align:center;
+  min-width:0
+}
+
+.result-card .result-outcome
+{
+  font-size:8px;
+  letter-spacing:1px;
+  font-weight:900;
+  color:#7db8ff
+}
+
+.result-card .result-score
+{
+  font:800 24px var(--display);
+  margin:7px 0;
+  white-space:nowrap
+}
+
+.result-card .result-opponent
+{
+  font-size:9px;
+  color:#c0c9d7;
+  overflow-wrap:anywhere
+}
+
+.result-card .result-date
+{
+  font-size:8px;
+  color:#8299b8;
+  margin-top:8px
+}
+
+.club-empty
+{
+  padding:0 28px 20px;
+  font-size:11px;
+  color:var(--muted)
+}
+
+.club-foot
+{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  padding:15px 28px;
+  border-top:1px solid #263246;
+  color:#8e9db2;
+  font-size:9px
+}
+
+.club-foot a
+{
+  color:#7db8ff;
+  font-weight:800;
+  letter-spacing:.8px
+}
+
+.club-foot a:hover
+{
+  color:#fff
+}
+
+@media(max-width:700px)
+{
+  .proclubs-top
+  {
+    padding:22px 18px
+  }
+
+  .proclubs-top h3
+  {
+    font-size:27px
+  }
+
+  .club-stats
+  {
+    grid-template-columns:repeat(2,1fr)
+  }
+
+  .club-stat
+  {
+    padding:16px;
+    border-bottom:1px solid #263246
+  }
+
+  .club-stat:nth-child(2n)
+  {
+    border-right:0
+  }
+
+  .club-stat:last-child
+  {
+    grid-column:span 2;
+    border-bottom:0
+  }
+
+  .recent-results
+  {
+    grid-template-columns:repeat(2,1fr);
+    padding-inline:16px
+  }
+
+  .club-subhead
+  {
+    padding-inline:18px
+  }
+
+  .club-foot
+  {
+    padding-inline:18px;
+    flex-direction:column;
+    align-items:flex-start
+  }
+
+  .club-platform
+  {
+    font-size:7px;
+    padding:8px
+  }
+
+  .proclubs-top p
+  {
+    line-height:1.6
+  }
+
+}
+
+
 </style>
 </head>
 <body>
