@@ -877,7 +877,8 @@ setupHostedEventCardClicks();
 refreshHostedEvents();
 
 function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-document.getElementById("year").textContent=new Date().getFullYear();
+const yearElement = document.getElementById("year");
+if (yearElement) yearElement.textContent = new Date().getFullYear();
 
 const siteNav = document.getElementById("nav");
 const mobileNavToggle = document.getElementById("menuToggle");
@@ -892,17 +893,21 @@ function closeF126Dropdown() {
   f126Menu.hidden = true;
 }
 
-mobileNavToggle.addEventListener("click", () => {
-  siteNav.classList.toggle("open");
-  closeF126Dropdown();
-});
+if (mobileNavToggle && siteNav) {
+  mobileNavToggle.addEventListener("click", () => {
+    siteNav.classList.toggle("open");
+    closeF126Dropdown();
+  });
+}
 
-f126Toggle.addEventListener("click", () => {
-  const isOpen = f126Toggle.getAttribute("aria-expanded") === "true";
-  f126Dropdown.classList.toggle("open", !isOpen);
-  f126Toggle.setAttribute("aria-expanded", String(!isOpen));
-  f126Menu.hidden = isOpen;
-});
+if (f126Toggle && f126Dropdown && f126Menu) {
+  f126Toggle.addEventListener("click", () => {
+    const isOpen = f126Toggle.getAttribute("aria-expanded") === "true";
+    f126Dropdown.classList.toggle("open", !isOpen);
+    f126Toggle.setAttribute("aria-expanded", String(!isOpen));
+    f126Menu.hidden = isOpen;
+  });
+}
 
 document.querySelectorAll("#nav a").forEach(a => a.addEventListener("click", () => {
   siteNav.classList.remove("open");
