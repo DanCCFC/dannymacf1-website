@@ -1617,7 +1617,7 @@ function renderProClubs(data){
   const divisionBadge=document.getElementById('clubDivisionBadge');
   if(divisionBadge){
     if(division>=1&&division<=6){
-      divisionBadge.src='https://media.contentapi.ea.com/content/dam/eacom/fc/pro-clubs/divisioncrest'+division+'.png';
+      divisionBadge.src='https://media.contentapi.ea.com/content/dam/eacom/fc/pro-clubs/divisioncrest'+(division+1)+'.png';
       divisionBadge.alt='EA Division '+division+' crest';
       divisionBadge.hidden=false;
     }else{
