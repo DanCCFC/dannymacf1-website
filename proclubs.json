@@ -3,25 +3,41 @@
   "clubName": "TTDM United",
   "clubId": "155779",
   "platform": "common-gen5",
-  "updatedAt": "2026-11-27T23:26:50.764457+00:00",
+  "updatedAt": "2027-01-02T17:00:06.305656+00:00",
   "stats": {
-    "wins": 7,
-    "draws": 3,
-    "losses": 5,
-    "goals": 39,
-    "goalsAgainst": 41,
-    "gamesPlayed": 15,
-    "skillRating": "1524",
+    "wins": 13,
+    "draws": 4,
+    "losses": 6,
+    "goals": 62,
+    "goalsAgainst": 52,
+    "gamesPlayed": 23,
+    "skillRating": "1624",
     "currentDivision": "—"
   },
   "players": [
     {
       "name": "legandary_farmer",
       "position": "FORWARD",
-      "gamesPlayed": 15,
+      "gamesPlayed": 22,
       "goals": 13,
-      "assists": 7,
-      "rating": "7.0"
+      "assists": 8,
+      "rating": "6.9"
+    },
+    {
+      "name": "simbacb",
+      "position": "MIDFIELDER",
+      "gamesPlayed": 20,
+      "goals": 9,
+      "assists": 10,
+      "rating": "7.5"
+    },
+    {
+      "name": "ParvFN",
+      "position": "FORWARD",
+      "gamesPlayed": 8,
+      "goals": 8,
+      "assists": 5,
+      "rating": "7.5"
     },
     {
       "name": "PRENClipz",
@@ -40,12 +56,20 @@
       "rating": "7.2"
     },
     {
-      "name": "simbacb",
+      "name": "Kian2Cold",
       "position": "MIDFIELDER",
-      "gamesPlayed": 12,
+      "gamesPlayed": 16,
       "goals": 4,
-      "assists": 7,
+      "assists": 3,
       "rating": "7.2"
+    },
+    {
+      "name": "fifamiles2511",
+      "position": "DEFENDER",
+      "gamesPlayed": 8,
+      "goals": 3,
+      "assists": 1,
+      "rating": "6.8"
     },
     {
       "name": "hector1111111",
@@ -56,20 +80,20 @@
       "rating": "6.3"
     },
     {
-      "name": "fifamiles2511",
+      "name": "Alexgaitor",
       "position": "FORWARD",
-      "gamesPlayed": 5,
-      "goals": 3,
-      "assists": 0,
-      "rating": "6.5"
+      "gamesPlayed": 12,
+      "goals": 2,
+      "assists": 7,
+      "rating": "7.3"
     },
     {
-      "name": "FinnzOnF1RE",
+      "name": "THEONLYEGC",
       "position": "FORWARD",
-      "gamesPlayed": 3,
+      "gamesPlayed": 4,
       "goals": 1,
-      "assists": 1,
-      "rating": "7.4"
+      "assists": 2,
+      "rating": "6.5"
     },
     {
       "name": "wdonn",
@@ -82,26 +106,18 @@
     {
       "name": "DannyMacF1",
       "position": "MIDFIELDER",
-      "gamesPlayed": 15,
+      "gamesPlayed": 23,
       "goals": 0,
       "assists": 3,
-      "rating": "5.9"
+      "rating": "6.3"
     },
     {
-      "name": "Kian2Cold",
-      "position": "DEFENDER",
-      "gamesPlayed": 8,
-      "goals": 0,
-      "assists": 1,
-      "rating": "7.1"
-    },
-    {
-      "name": "Alexgaitor",
-      "position": "DEFENDER",
-      "gamesPlayed": 4,
+      "name": "3AMZXCK",
+      "position": "—",
+      "gamesPlayed": 0,
       "goals": 0,
       "assists": 0,
-      "rating": "5.5"
+      "rating": "0.0"
     },
     {
       "name": "AlfChap",
@@ -110,6 +126,46 @@
       "goals": 0,
       "assists": 0,
       "rating": "0.0"
+    },
+    {
+      "name": "Bellie0495",
+      "position": "—",
+      "gamesPlayed": 0,
+      "goals": 0,
+      "assists": 0,
+      "rating": "0.0"
+    },
+    {
+      "name": "Benjamin73735",
+      "position": "—",
+      "gamesPlayed": 0,
+      "goals": 0,
+      "assists": 0,
+      "rating": "0.0"
+    },
+    {
+      "name": "BHW2014",
+      "position": "—",
+      "gamesPlayed": 0,
+      "goals": 0,
+      "assists": 0,
+      "rating": "0.0"
+    },
+    {
+      "name": "BossmanCamz3",
+      "position": "DEFENDER",
+      "gamesPlayed": 3,
+      "goals": 0,
+      "assists": 0,
+      "rating": "7.2"
+    },
+    {
+      "name": "Daddy_Yoda67",
+      "position": "MIDFIELDER",
+      "gamesPlayed": 1,
+      "goals": 0,
+      "assists": 0,
+      "rating": "7.6"
     },
     {
       "name": "James1746890",
@@ -128,7 +184,7 @@
       "rating": "0.0"
     },
     {
-      "name": "knul_15",
+      "name": "Millerrobo",
       "position": "—",
       "gamesPlayed": 0,
       "goals": 0,
@@ -178,39 +234,39 @@
   ],
   "matches": [
     {
-      "opponent": "Telstar Bar",
-      "goals": 1,
-      "goalsAgainst": 0,
-      "result": "WIN",
-      "timestamp": 1791579435
-    },
-    {
-      "opponent": "Creamiams Cream",
-      "goals": 0,
-      "goalsAgainst": 3,
-      "result": "LOSS",
-      "timestamp": 1791578354
-    },
-    {
-      "opponent": "The Wronguns",
-      "goals": 3,
-      "goalsAgainst": 0,
-      "result": "WIN",
-      "timestamp": 1791576855
-    },
-    {
-      "opponent": "Mersey Shore FC",
-      "goals": 0,
-      "goalsAgainst": 7,
-      "result": "LOSS",
-      "timestamp": 1790976634
-    },
-    {
-      "opponent": "Debden FC",
-      "goals": 1,
+      "opponent": "remmy boiz",
+      "goals": 5,
       "goalsAgainst": 1,
-      "result": "DRAW",
-      "timestamp": 1790975205
+      "result": "WIN",
+      "timestamp": 1798757560
+    },
+    {
+      "opponent": "Kaka Kicks FC",
+      "goals": 3,
+      "goalsAgainst": 2,
+      "result": "WIN",
+      "timestamp": 1798756737
+    },
+    {
+      "opponent": "§NÜ§",
+      "goals": 3,
+      "goalsAgainst": 2,
+      "result": "WIN",
+      "timestamp": 1798755459
+    },
+    {
+      "opponent": "Dearest Daddies",
+      "goals": 1,
+      "goalsAgainst": 4,
+      "result": "LOSS",
+      "timestamp": 1798753900
+    },
+    {
+      "opponent": "Geeked fc2",
+      "goals": 2,
+      "goalsAgainst": 1,
+      "result": "WIN",
+      "timestamp": 1798752628
     }
   ]
 }
