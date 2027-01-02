@@ -188,39 +188,33 @@ def main():
         result = "DRAW" if goals == against else (
             "WIN" if goals > against else "LOSS"
         )
-        def scorers_for(club_data):
-            """Extract per-match scorers when EA includes player match stats."""
-            if not isinstance(club_data, dict):
-                return []
-            player_data = first(club_data, "players", "members", "playerStats",
-                                "player_stats", default=[])
-            if isinstance(player_data, dict):
-                player_data = list(player_data.values())
-            if not isinstance(player_data, list):
-                return []
-            scorers = []
-            for player in player_data:
-                if not isinstance(player, dict):
-                    continue
-                count = as_int(first(player, "goals", "goalCount", "goalsScored"))
-                if count <= 0:
-                    continue
-                name = first(player, "playername", "playerName", "name",
-                             "username", default="Unknown player")
-                minute = first(player, "goalMinute", "minute", "scoredAtMinute",
-                               default="")
-                scorers.append({"name": str(name), "goals": count, "minute": minute})
-            return scorers
+        # EA stores per-match player stats separately under players[clubId][playerId].
+        # The requested club's scorers are available there; EA does not provide
+        # reliable goal minutes or the opposition's scorer names in this feed.
+        player_groups = match.get("players", {})
+        club_players = (
+            player_groups.get(CLUB_ID, {})
+            if isinstance(player_groups, dict) else {}
+        )
+        if isinstance(club_players, list):
+            player_rows = club_players
+        elif isinstance(club_players, dict):
+            player_rows = list(club_players.values())
+        else:
+            player_rows = []
 
-        opponent_data = {}
-        if isinstance(clubs, dict):
-            opponent_data = next(
-                (club for club_id, club in clubs.items()
-                 if club_id != CLUB_ID and isinstance(club, dict)),
-                {}
-            )
-        club_scorers = scorers_for(home)
-        opponent_scorers = scorers_for(opponent_data)
+        club_scorers = []
+        for player in player_rows:
+            if not isinstance(player, dict):
+                continue
+            count = as_int(first(player, "goals", "goalCount", "goalsScored"))
+            if count <= 0:
+                continue
+            name = first(player, "playername", "playerName", "name",
+                         "username", default="Unknown player")
+            club_scorers.append({"name": str(name), "goals": count})
+
+        opponent_scorers = []
 
         recent.append({
             "opponent": str(opponent),
